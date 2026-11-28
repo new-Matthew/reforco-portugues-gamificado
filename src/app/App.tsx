@@ -4,6 +4,7 @@ import { TUTORIAL_STEPS } from "../content/tutorialSteps";
 import { PixelButton } from "../ui/pixel/PixelButton";
 import { PixelPanel } from "../ui/pixel/PixelPanel";
 import { RoleSwitcher, type AppRole } from "../ui/pixel/RoleSwitcher";
+import { BonusGameModal } from "../ui/bonus/BonusGameModal";
 import { LessonScreen } from "../ui/screens/LessonScreen";
 import { MapScreen } from "../ui/screens/MapScreen";
 import { ResultModal } from "../ui/screens/ResultModal";
@@ -89,6 +90,7 @@ export function App() {
           unlockedNodeIds={snapshot.unlockedNodeIds}
           onSelectCourse={(courseId) => controller.selectCourse(courseId)}
           onOpenNode={(nodeId) => controller.startNode(nodeId)}
+          onPlayBonus={(courseId) => controller.openBonus(courseId)}
           onPurchaseItem={(itemId) => controller.purchaseItem(itemId)}
           onEquipItem={(itemId) => controller.equipItem(itemId)}
           onUnequipItem={(category) => controller.unequipItem(category)}
@@ -121,6 +123,15 @@ export function App() {
           onNextPhase={() => controller.startNextPhase()}
           onBackToMap={() => controller.backToMap()}
           onRetry={() => controller.retry()}
+        />
+      ) : null}
+
+      {role === "student" && snapshot.bonus ? (
+        <BonusGameModal
+          courseId={snapshot.bonus.courseId}
+          question={snapshot.bonus.question}
+          rewardEligible={snapshot.bonus.rewardEligible}
+          onFinish={(summary) => controller.finishBonus(summary)}
         />
       ) : null}
 

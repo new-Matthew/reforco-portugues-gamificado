@@ -1,9 +1,11 @@
 import type {
   AnswerFeedback,
+  BonusRoundSummary,
   Course,
   CourseSummary,
   LessonOutcome,
   LessonSession,
+  LightningQuestion,
   MapNode,
   PlayerProgress,
   Question,
@@ -26,6 +28,12 @@ import {
 export type Screen = "map" | "lesson";
 export type ControllerStatus = "loading" | "ready" | "error";
 
+export interface BonusPrompt {
+  readonly courseId: string;
+  readonly question: LightningQuestion;
+  readonly rewardEligible: boolean;
+}
+
 export interface ControllerSnapshot {
   readonly status: ControllerStatus;
   readonly error: string | null;
@@ -47,6 +55,7 @@ export interface ControllerSnapshot {
   readonly feedback: AnswerFeedback | null;
   readonly outcome: LessonOutcome | null;
   readonly nextNode: MapNode | null;
+  readonly bonus: BonusPrompt | null;
   readonly tutorial: TutorialState;
 }
 
@@ -61,6 +70,7 @@ export class GameController {
   private activeCourseId: string | null = null;
   private feedback: AnswerFeedback | null = null;
   private outcome: LessonOutcome | null = null;
+  private bonus: BonusPrompt | null = null;
   private initPromise: Promise<void> | null = null;
 
   constructor(engine: GameEngine, tutorial: TutorialSession) {
@@ -105,6 +115,7 @@ export class GameController {
     this.screen = "map";
     this.feedback = null;
     this.outcome = null;
+    this.bonus = null;
     this.emit();
   }
 
@@ -245,6 +256,38 @@ export class GameController {
     this.startNode(session.nodeId);
   }
 
+  openBonus(courseId: string): void {
+    try {
+      const question = this.engine.getBonusQuestion(courseId);
+      this.bonus = {
+        courseId,
+        question,
+        rewardEligible: !this.engine.isBonusClaimed(courseId),
+      };
+      this.error = null;
+    } catch (error: unknown) {
+      this.bonus = null;
+      this.error = toMessage(error);
+    }
+    this.emit();
+  }
+
+  closeBonus(): void {
+    this.bonus = null;
+    this.emit();
+  }
+
+  finishBonus(summary: BonusRoundSummary): void {
+    try {
+      this.engine.claimBonusRound(summary);
+      this.bonus = null;
+      this.error = null;
+    } catch (error: unknown) {
+      this.error = toMessage(error);
+    }
+    this.emit();
+  }
+
   purchaseItem(itemId: string): void {
     try {
       this.engine.purchaseItem(itemId);
@@ -283,6 +326,7 @@ export class GameController {
     this.screen = "map";
     this.feedback = null;
     this.outcome = null;
+    this.bonus = null;
     this.emit();
   }
 
@@ -291,6 +335,7 @@ export class GameController {
     this.screen = "map";
     this.feedback = null;
     this.outcome = null;
+    this.bonus = null;
     this.emit();
   }
 
@@ -350,6 +395,7 @@ export class GameController {
       feedback: this.feedback,
       outcome: this.outcome,
       nextNode: this.resolveNextNode(nodes, unlockedNodeIds),
+      bonus: this.bonus,
       tutorial: this.tutorial.getState(),
     };
   }

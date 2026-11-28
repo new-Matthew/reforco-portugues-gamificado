@@ -31,6 +31,7 @@ import {
   computeTrailLayout,
   trailNodeTop,
 } from "../map/trailLayout";
+import { BonusTrailMarker } from "../bonus/BonusTrailMarker";
 import { NpcDialog } from "./NpcDialog";
 import { ShopModal } from "./ShopModal";
 import { InventoryModal } from "./InventoryModal";
@@ -49,6 +50,7 @@ interface MapScreenProps {
   readonly unlockedNodeIds: readonly string[];
   readonly onSelectCourse: (courseId: string) => void;
   readonly onOpenNode: (nodeId: string) => void;
+  readonly onPlayBonus: (courseId: string) => void;
   readonly onPurchaseItem: (itemId: string) => void;
   readonly onEquipItem: (itemId: string) => void;
   readonly onUnequipItem: (category: ShopItemCategory) => void;
@@ -286,6 +288,7 @@ export function MapScreen({
   unlockedNodeIds,
   onSelectCourse,
   onOpenNode,
+  onPlayBonus,
   onPurchaseItem,
   onEquipItem,
   onUnequipItem,
@@ -307,6 +310,15 @@ export function MapScreen({
     );
     return next?.id ?? null;
   }, [nodes, player.completedNodes, unlocked]);
+  const remainingNodes = useMemo(
+    () =>
+      nodes.filter((node) => player.completedNodes[node.id] === undefined).length,
+    [nodes, player.completedNodes],
+  );
+  const trailComplete = nodes.length > 0 && remainingNodes === 0;
+  const bonusClaimed = activeCourseId
+    ? player.bonusClaimedCourseIds.includes(activeCourseId)
+    : false;
 
   const handleOpen = (node: MapNode): void => {
     if (node.npc) {
@@ -455,6 +467,15 @@ export function MapScreen({
           </section>
         ))
       )}
+
+      {activeCourseId && nodes.length > 0 ? (
+        <BonusTrailMarker
+          unlocked={trailComplete}
+          remaining={remainingNodes}
+          claimed={bonusClaimed}
+          onPlay={() => onPlayBonus(activeCourseId)}
+        />
+      ) : null}
 
       <footer className="map-footer">
         <div className="inventory" aria-label="Itens conquistados">

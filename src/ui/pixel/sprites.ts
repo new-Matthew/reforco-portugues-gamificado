@@ -168,6 +168,42 @@ export const chestOpenSprite: PixelSprite = {
   ],
 };
 
+export const trophySprite: PixelSprite = {
+  palette: PALETTE,
+  rows: [
+    "..gggggggg..",
+    ".gyyyyyyyyg.",
+    ".gyyggggyyg.",
+    ".gyyggggyyg.",
+    ".gyyyyyyyyg.",
+    "..gyyyyyyg..",
+    "...gyyyyg...",
+    "....gyyg....",
+    "....gyyg....",
+    "...gyyyyg...",
+    "..gggggggg..",
+    "............",
+  ],
+};
+
+export const trapSprite: PixelSprite = {
+  palette: PALETTE,
+  rows: [
+    "....kkkk....",
+    "..kkrrrrkk..",
+    ".krrrrrrrrk.",
+    ".krryyyrrrk.",
+    ".krrrrrrrrk.",
+    "..krrrrrrk..",
+    "...krrrrk...",
+    "....krrk....",
+    ".....kk.....",
+    "............",
+    "............",
+    "............",
+  ],
+};
+
 export function spriteForIcon(icon?: string): PixelSprite {
   switch (icon) {
     case "npc":
