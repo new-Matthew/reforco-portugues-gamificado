@@ -14,6 +14,12 @@ export type GameEvent =
       readonly coinsEarned: number;
       readonly isFirstCompletion: boolean;
     }
+  | {
+      readonly type: "bonus.completed";
+      readonly courseId: string;
+      readonly coinsEarned: number;
+      readonly lightningCorrect: boolean;
+    }
   | { readonly type: "progress.changed"; readonly player: PlayerProgress }
   | {
       readonly type: "shop.purchased";

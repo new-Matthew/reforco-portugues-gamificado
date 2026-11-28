@@ -19,6 +19,7 @@ export interface PlayerProgress {
   readonly inventory: Readonly<Record<string, number>>;
   readonly ownedItemIds: readonly string[];
   readonly equippedItemIds: readonly string[];
+  readonly bonusClaimedCourseIds: readonly string[];
   readonly streak: PlayerStreak;
 }
 
@@ -39,6 +40,7 @@ export function createInitialProgress(maxLives: number): PlayerProgress {
     inventory: {},
     ownedItemIds: [],
     equippedItemIds: [],
+    bonusClaimedCourseIds: [],
     streak: createInitialStreak(),
   };
 }

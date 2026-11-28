@@ -81,6 +81,22 @@ export class ShopItemNotOwnedError extends GameError {
   }
 }
 
+export class BonusLockedError extends GameError {
+  constructor(courseTitle: string) {
+    super(
+      `O bônus da trilha "${courseTitle}" só abre depois de concluir todas as fases.`,
+    );
+  }
+}
+
+export class BonusUnavailableError extends GameError {
+  constructor(courseTitle: string) {
+    super(
+      `A trilha "${courseTitle}" ainda não tem uma pergunta relâmpago disponível.`,
+    );
+  }
+}
+
 export class InsufficientCoinsError extends GameError {
   constructor(readonly required: number, readonly available: number) {
     super(

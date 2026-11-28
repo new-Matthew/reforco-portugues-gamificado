@@ -1,7 +1,9 @@
 import type {
+  BonusRoundSummary,
   ContentCatalog,
   Course,
   CourseSummary,
+  LightningQuestion,
   MapNode,
   NodeCompletion,
   PlayerStreak,
@@ -19,6 +21,8 @@ import type { ProgressStore } from "../ports/ProgressStore";
 import type { Clock, RandomProvider } from "../ports/system";
 import { resolveGameConfig, type GameConfig } from "../config";
 import {
+  BonusLockedError,
+  BonusUnavailableError,
   CourseNotFoundError,
   InsufficientCoinsError,
   LessonAlreadyActiveError,
@@ -32,6 +36,11 @@ import {
   ShopItemNotOwnedError,
 } from "../errors";
 import { GameEventEmitter, type GameEvent } from "../events";
+import {
+  BONUS_STANDARD_COIN_CAP,
+  BonusGame,
+  selectLightningQuestion,
+} from "./BonusGame";
 import {
   AnswerEvaluatorRegistry,
   createDefaultEvaluatorRegistry,
@@ -194,6 +203,7 @@ export class GameEngine {
       inventory: { ...this.player.inventory },
       ownedItemIds: [...this.player.ownedItemIds],
       equippedItemIds: [...this.player.equippedItemIds],
+      bonusClaimedCourseIds: [...this.player.bonusClaimedCourseIds],
       streak: { ...this.player.streak },
     };
   }
@@ -290,6 +300,88 @@ export class GameEngine {
     const nodes = this.nodesByCourse.get(courseId);
     if (!nodes) return [];
     return getUnlockedNodeIds([...nodes.values()], this.player.completedNodes, this.player.xp);
+  }
+
+  isTrailCompleted(courseId: string): boolean {
+    const course = this.getCourse(courseId);
+    return (
+      course.nodes.length > 0 &&
+      course.nodes.every(
+        (node) => this.player.completedNodes[node.id] !== undefined,
+      )
+    );
+  }
+
+  isBonusClaimed(courseId: string): boolean {
+    return this.player.bonusClaimedCourseIds.includes(courseId);
+  }
+
+  getBonusQuestion(courseId: string): LightningQuestion {
+    const course = this.getCourse(courseId);
+    if (!this.isTrailCompleted(courseId)) {
+      throw new BonusLockedError(course.title);
+    }
+    const question = selectLightningQuestion(course);
+    if (!question) {
+      throw new BonusUnavailableError(course.title);
+    }
+    return question;
+  }
+
+  createBonusRound(courseId: string): BonusGame {
+    const question = this.getBonusQuestion(courseId);
+    const game = new BonusGame(courseId, question, {
+      clock: this.clock,
+      rewardEligible: !this.isBonusClaimed(courseId),
+    });
+    game.start();
+    return game;
+  }
+
+  claimBonusRound(summary: BonusRoundSummary): PlayerProgress {
+    const course = this.getCourse(summary.courseId);
+    if (!this.isTrailCompleted(summary.courseId)) {
+      throw new BonusLockedError(course.title);
+    }
+
+    const alreadyClaimed = this.isBonusClaimed(summary.courseId);
+    const standardCoins = Math.min(
+      BONUS_STANDARD_COIN_CAP,
+      Math.max(0, Math.floor(summary.standardCoins)),
+    );
+    const boostCoins = Math.max(0, Math.floor(summary.boostCoins));
+    const lightningBonus = Math.max(0, Math.floor(summary.lightningBonus));
+    const amount = standardCoins + boostCoins + lightningBonus;
+    const creditedAmount = alreadyClaimed ? 0 : amount;
+
+    if (alreadyClaimed) {
+      this.events.emit({
+        type: "bonus.completed",
+        courseId: summary.courseId,
+        coinsEarned: 0,
+        lightningCorrect: summary.lightningCorrect === true,
+      });
+      return this.getPlayer();
+    }
+    if (creditedAmount === 0) return this.getPlayer();
+
+    this.player = {
+      ...this.player,
+      coins: this.player.coins + creditedAmount,
+      bonusClaimedCourseIds: [
+        ...this.player.bonusClaimedCourseIds,
+        summary.courseId,
+      ],
+    };
+    this.persist();
+    this.events.emit({
+      type: "bonus.completed",
+      courseId: summary.courseId,
+      coinsEarned: creditedAmount,
+      lightningCorrect: summary.lightningCorrect === true,
+    });
+    this.events.emit({ type: "progress.changed", player: this.getPlayer() });
+    return this.getPlayer();
   }
 
   getSession(): LessonSession | null {
@@ -672,8 +764,22 @@ function normalizeSavedProgress(
     inventory,
     ownedItemIds,
     equippedItemIds: [...equippedByCategory.values()],
+    bonusClaimedCourseIds: normalizeBonusClaimedCourseIds(
+      source.bonusClaimedCourseIds,
+    ),
     streak: normalizeStreak(source.streak),
   };
+}
+
+function normalizeBonusClaimedCourseIds(source: unknown): string[] {
+  if (!Array.isArray(source)) return [];
+  return [
+    ...new Set(
+      source.filter(
+        (id): id is string => typeof id === "string" && id.length > 0,
+      ),
+    ),
+  ];
 }
 
 function normalizeStreak(streak: Partial<PlayerStreak> | undefined): PlayerStreak {

@@ -1,3 +1,4 @@
+export * from "./bonus";
 export * from "./content";
 export * from "./player";
 export * from "./session";

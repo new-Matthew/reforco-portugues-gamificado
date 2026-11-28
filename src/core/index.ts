@@ -6,6 +6,7 @@ export * from "./ports/ContentRepository";
 export * from "./ports/ProgressStore";
 export * from "./ports/TutorialStore";
 export * from "./ports/system";
+export * from "./services/BonusGame";
 export * from "./services/GameEngine";
 export * from "./services/TutorialSession";
 export * from "./services/answerEvaluators";
