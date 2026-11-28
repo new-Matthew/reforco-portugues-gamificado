@@ -31,7 +31,7 @@ export const TUTORIAL_STEPS: readonly TutorialStep[] = [
   {
     id: "shop",
     message:
-      "Com as moedas que tu conquistou, abre a Loja de Customização para comprar chapéus e avatares. Depois é só equipar e mostrar teu estilo no mapa. Só a massa!",
+      "Com as moedas que tu conquistou, abre a Loja de Customização para comprar chapéus, avatares e grimórios. Depois é só equipar e mostrar teu estilo no mapa. Só a massa!",
     targetId: "tutorial-target-shop",
     buttonLabel: "Entendi",
   },
