@@ -25,6 +25,7 @@ const TABS: readonly { id: ShopTab; label: string }[] = [
   { id: "hat", label: "Chapéus" },
   { id: "avatar", label: "Avatares" },
   { id: "grimorio", label: "Grimórios" },
+  { id: "quarto", label: "Quartinho" },
   { id: "inventory", label: "Inventário" },
 ];
 
@@ -147,7 +148,14 @@ export function ShopModal({
                   </div>
                   <div className="shop-item__actions">
                     {owned ? (
-                      equipped ? (
+                      item.category === "quarto" ? (
+                        <>
+                          <span className="shop-item__owned">Comprado</span>
+                          <span className="shop-item__category">
+                            Decore no Quartinho
+                          </span>
+                        </>
+                      ) : equipped ? (
                         <>
                           <span className="shop-item__equipped">Equipado</span>
                           <PixelButton

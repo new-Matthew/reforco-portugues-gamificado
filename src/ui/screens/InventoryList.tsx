@@ -16,6 +16,7 @@ const CATEGORY_LABELS: Readonly<Record<ShopItemCategory, string>> = {
   hat: "Chapéu",
   avatar: "Avatar",
   grimorio: "Grimório",
+  quarto: "Quartinho",
 };
 
 export function InventoryList({
@@ -83,7 +84,9 @@ export function InventoryList({
               </span>
             </div>
             <div className="shop-item__actions">
-              {equipped ? (
+              {item.category === "quarto" ? (
+                <span className="shop-item__owned">Decore no Quartinho</span>
+              ) : equipped ? (
                 <>
                   <span className="shop-item__equipped">Equipado</span>
                   <PixelButton

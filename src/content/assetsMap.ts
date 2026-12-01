@@ -27,6 +27,9 @@ export const SPRITE_ASSET_FILES: Readonly<Record<string, string>> = {
   "hat-crown": "coroa-real.png",
   "hat-knight": "capacete-cavaleiro.png",
   "hat-glasses": "oculos-sol.png",
+  "cadeira-balanco": "Cadeira de balanço de vime pixel art.png",
+  ventilador: "Ventilador Pixelado com Adesivos Coloridos.png",
+  garrafinha: "Garrafinha Magenta de Super-heroína em Pixel Art.png",
 };
 
 export type AssetIndex = Readonly<Record<string, string>>;

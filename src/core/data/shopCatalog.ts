@@ -75,4 +75,31 @@ export const DEFAULT_SHOP_CATALOG: readonly ShopItem[] = [
     category: "avatar",
     spriteId: "avatar-borocoxinha",
   },
+  {
+    id: "cadeira-balanco",
+    name: "Cadeira de Balanço de Vime",
+    description:
+      "Um cantinho de descanso pra ler com calma depois da lição, sem aperreio.",
+    price: 350,
+    category: "quarto",
+    spriteId: "cadeira-balanco",
+  },
+  {
+    id: "ventilador",
+    name: "Ventilador Pixelado",
+    description:
+      "Com adesivos coloridos e uma brisa boa pra espantar o calor do estudo.",
+    price: 400,
+    category: "quarto",
+    spriteId: "ventilador",
+  },
+  {
+    id: "garrafinha",
+    name: "Garrafinha de Super-heroína",
+    description:
+      "Água na mão pra não perder o pique entre uma fase e outra da trilha.",
+    price: 450,
+    category: "quarto",
+    spriteId: "garrafinha",
+  },
 ];
