@@ -88,12 +88,14 @@ export function App() {
           equippedHatSpriteId={snapshot.equippedHat?.spriteId}
           equippedHeldSpriteId={snapshot.equippedHeld?.spriteId}
           unlockedNodeIds={snapshot.unlockedNodeIds}
+          roomItemIds={snapshot.player.roomItemIds}
           onSelectCourse={(courseId) => controller.selectCourse(courseId)}
           onOpenNode={(nodeId) => controller.startNode(nodeId)}
           onPlayBonus={(courseId) => controller.openBonus(courseId)}
           onPurchaseItem={(itemId) => controller.purchaseItem(itemId)}
           onEquipItem={(itemId) => controller.equipItem(itemId)}
           onUnequipItem={(category) => controller.unequipItem(category)}
+          onToggleRoomItem={(itemId) => controller.toggleRoomItem(itemId)}
           onHelp={() => controller.reopenTutorial()}
           onReset={() => {
             if (window.confirm("Apagar todo o progresso?")) {

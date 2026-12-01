@@ -35,6 +35,7 @@ import { BonusTrailMarker } from "../bonus/BonusTrailMarker";
 import { NpcDialog } from "./NpcDialog";
 import { ShopModal } from "./ShopModal";
 import { InventoryModal } from "./InventoryModal";
+import { QuartinhoModal } from "../room/QuartinhoModal";
 
 interface MapScreenProps {
   readonly courses: readonly CourseSummary[];
@@ -51,9 +52,11 @@ interface MapScreenProps {
   readonly onSelectCourse: (courseId: string) => void;
   readonly onOpenNode: (nodeId: string) => void;
   readonly onPlayBonus: (courseId: string) => void;
+  readonly roomItemIds: readonly string[];
   readonly onPurchaseItem: (itemId: string) => void;
   readonly onEquipItem: (itemId: string) => void;
   readonly onUnequipItem: (category: ShopItemCategory) => void;
+  readonly onToggleRoomItem: (itemId: string) => void;
   readonly onHelp: () => void;
   readonly onReset: () => void;
 }
@@ -286,18 +289,21 @@ export function MapScreen({
   equippedHatSpriteId,
   equippedHeldSpriteId,
   unlockedNodeIds,
+  roomItemIds,
   onSelectCourse,
   onOpenNode,
   onPlayBonus,
   onPurchaseItem,
   onEquipItem,
   onUnequipItem,
+  onToggleRoomItem,
   onHelp,
   onReset,
 }: MapScreenProps) {
   const [dialogNode, setDialogNode] = useState<MapNode | null>(null);
   const [shopOpen, setShopOpen] = useState(false);
   const [inventoryOpen, setInventoryOpen] = useState(false);
+  const [roomOpen, setRoomOpen] = useState(false);
   const unlocked = useMemo(() => new Set(unlockedNodeIds), [unlockedNodeIds]);
   const groups = useMemo(() => groupByChapter(nodes), [nodes]);
   const nodesById = useMemo(
@@ -392,6 +398,19 @@ export function MapScreen({
           >
             <PixelSprite sprite={chestSprite} size={14} />
             Loja
+          </button>
+          <button
+            type="button"
+            className="shop-trigger quartinho-trigger"
+            onClick={() => {
+              playSoundEffect("click");
+              setRoomOpen(true);
+            }}
+            aria-label="Abrir o quartinho"
+            title="Abrir o quartinho"
+          >
+            <PixelSprite sprite={heartSprite} size={14} />
+            Quartinho
           </button>
           <SoundToggle />
           <button
@@ -535,6 +554,19 @@ export function MapScreen({
           onClose={() => setInventoryOpen(false)}
           onEquip={onEquipItem}
           onUnequip={onUnequipItem}
+        />
+      ) : null}
+
+      {roomOpen ? (
+        <QuartinhoModal
+          items={shopItems}
+          ownedItemIds={player.ownedItemIds}
+          roomItemIds={roomItemIds}
+          avatarSpriteId={equippedAvatarSpriteId}
+          hatSpriteId={equippedHatSpriteId}
+          heldSpriteId={equippedHeldSpriteId}
+          onToggleItem={onToggleRoomItem}
+          onClose={() => setRoomOpen(false)}
         />
       ) : null}
     </div>

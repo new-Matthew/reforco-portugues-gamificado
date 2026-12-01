@@ -3241,3 +3241,239 @@ legend.field__label {
     animation: none;
   }
 }
+
+/* Quartinho */
+
+.quartinho {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quartinho__scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 3px solid var(--border);
+  background: #2a2140;
+  box-shadow:
+    inset 0 0 0 3px rgba(0, 0, 0, 0.25),
+    0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.quartinho__wall {
+  position: absolute;
+  inset: 0 0 32% 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0,
+      rgba(255, 255, 255, 0.05) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, #3a2e57 0%, #2c2344 100%);
+}
+
+.quartinho__floor {
+  position: absolute;
+  inset: 68% 0 0 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.16) 0,
+      rgba(0, 0, 0, 0.16) 2px,
+      transparent 2px,
+      transparent 34px
+    ),
+    linear-gradient(180deg, #6b4a32 0%, #4a3222 100%);
+  border-top: 3px solid #241a14;
+}
+
+.quartinho__window {
+  position: absolute;
+  top: 9%;
+  left: 11%;
+  width: 27%;
+  height: 32%;
+  background: linear-gradient(180deg, #7cc4ff 0%, #c9ecff 55%, #ffe9a8 100%);
+  border: 3px solid #241a33;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.35),
+    0 0 18px rgba(124, 196, 255, 0.25);
+}
+
+.quartinho__window::before,
+.quartinho__window::after {
+  content: "";
+  position: absolute;
+  background: #241a33;
+}
+
+.quartinho__window::before {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 2px);
+  width: 4px;
+}
+
+.quartinho__window::after {
+  top: calc(50% - 2px);
+  right: 0;
+  left: 0;
+  height: 4px;
+}
+
+.quartinho__rug {
+  position: absolute;
+  bottom: 7%;
+  left: 27%;
+  width: 46%;
+  height: 18%;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.08) 0,
+      rgba(255, 255, 255, 0.08) 6px,
+      transparent 6px,
+      transparent 12px
+    ),
+    #7a3f63;
+  border: 3px solid #4b2740;
+  opacity: 0.9;
+}
+
+.quartinho__desk {
+  position: absolute;
+  right: 7%;
+  bottom: 15%;
+  width: 27%;
+  height: 9%;
+  background: linear-gradient(180deg, #9a6a3f 0%, #6e4626 100%);
+  border: 3px solid #3b2716;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
+}
+
+.quartinho__desk::before,
+.quartinho__desk::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  width: 6px;
+  height: 18px;
+  background: #4a3222;
+}
+
+.quartinho__desk::before {
+  left: 8%;
+}
+
+.quartinho__desk::after {
+  right: 8%;
+}
+
+.quartinho__item {
+  position: absolute;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35));
+}
+
+.quartinho__avatar {
+  position: absolute;
+  left: 45%;
+  top: 44%;
+  z-index: 6;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35));
+}
+
+.quartinho__tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  background: var(--bg-deep);
+  border: 2px solid var(--accent-deep);
+}
+
+.quartinho__teacher {
+  flex-shrink: 0;
+  border: 2px solid var(--accent);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.quartinho__tip p {
+  font-size: 0.64rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.quartinho__quick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quartinho__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.quartinho__list-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  background: var(--bg-deep);
+  border: 2px solid var(--border-soft);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.quartinho__list-item--placed {
+  border-color: var(--accent);
+}
+
+.quartinho__list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quartinho__list-info strong {
+  font-size: 0.66rem;
+}
+
+.quartinho__list-info span {
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.quartinho__list-item .pixel-button {
+  font-size: 0.56rem;
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+
+@media (max-width: 430px) {
+  .quartinho__list-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .quartinho__list-item .pixel-button {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+}
