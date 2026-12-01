@@ -25,6 +25,7 @@ import {
   BonusUnavailableError,
   CourseNotFoundError,
   InsufficientCoinsError,
+  InvalidRoomItemError,
   LessonAlreadyActiveError,
   LessonLockedError,
   NoActiveSessionError,
@@ -53,6 +54,7 @@ import {
   isNodeUnlocked,
   nextStreak,
 } from "./progression";
+import { hasRoomSlot, toggleRoomItemIds } from "./room";
 
 export interface GameEngineDependencies {
   readonly repository: ContentRepository;
@@ -203,6 +205,7 @@ export class GameEngine {
       inventory: { ...this.player.inventory },
       ownedItemIds: [...this.player.ownedItemIds],
       equippedItemIds: [...this.player.equippedItemIds],
+      roomItemIds: [...this.player.roomItemIds],
       bonusClaimedCourseIds: [...this.player.bonusClaimedCourseIds],
       streak: { ...this.player.streak },
     };
@@ -284,6 +287,22 @@ export class GameEngine {
     this.player = { ...this.player, equippedItemIds };
     this.persist();
     this.events.emit({ type: "shop.equipped", itemId: null, category });
+    this.events.emit({ type: "progress.changed", player: this.getPlayer() });
+    return this.getPlayer();
+  }
+
+  toggleRoomItem(itemId: string): PlayerProgress {
+    const item = this.requireShopItem(itemId);
+    if (!this.player.ownedItemIds.includes(item.id)) {
+      throw new ShopItemNotOwnedError(item.name);
+    }
+    if (!hasRoomSlot(item.id)) {
+      throw new InvalidRoomItemError(item.name);
+    }
+
+    const roomItemIds = toggleRoomItemIds(this.player.roomItemIds, item.id);
+    this.player = { ...this.player, roomItemIds };
+    this.persist();
     this.events.emit({ type: "progress.changed", player: this.getPlayer() });
     return this.getPlayer();
   }
@@ -756,6 +775,20 @@ function normalizeSavedProgress(
     equippedByCategory.set(item.category, id);
   }
 
+  const roomSource = Array.isArray(source.roomItemIds)
+    ? source.roomItemIds
+    : [];
+  const roomItemIds = [
+    ...new Set(
+      roomSource.filter(
+        (id): id is string =>
+          typeof id === "string" &&
+          ownedItemIds.includes(id) &&
+          hasRoomSlot(id),
+      ),
+    ),
+  ];
+
   return {
     xp: Math.max(0, toFinite(source.xp, 0)),
     coins: Math.max(0, toFinite(source.coins, 0)),
@@ -764,6 +797,7 @@ function normalizeSavedProgress(
     inventory,
     ownedItemIds,
     equippedItemIds: [...equippedByCategory.values()],
+    roomItemIds,
     bonusClaimedCourseIds: normalizeBonusClaimedCourseIds(
       source.bonusClaimedCourseIds,
     ),
@@ -824,7 +858,9 @@ function normalizeShopCatalog(items: readonly ShopItem[]): readonly ShopItem[] {
           ? "avatar-hero"
           : category === "grimorio"
             ? "borocoxinha"
-            : "hat-wizard";
+            : category === "quarto"
+              ? "cadeira-balanco"
+              : "hat-wizard";
 
     normalized.push({ id, name, description, price, category, spriteId });
   }

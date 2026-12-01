@@ -81,6 +81,12 @@ export class ShopItemNotOwnedError extends GameError {
   }
 }
 
+export class InvalidRoomItemError extends GameError {
+  constructor(itemName: string) {
+    super(`"${itemName}" não é um item de decoração do quartinho.`);
+  }
+}
+
 export class BonusLockedError extends GameError {
   constructor(courseTitle: string) {
     super(

@@ -318,6 +318,16 @@ export class GameController {
     this.emit();
   }
 
+  toggleRoomItem(itemId: string): void {
+    try {
+      this.engine.toggleRoomItem(itemId);
+      this.error = null;
+    } catch (error: unknown) {
+      this.error = toMessage(error);
+    }
+    this.emit();
+  }
+
   backToMap(): void {
     const session = this.engine.getSession();
     if (session?.status === "active") {
