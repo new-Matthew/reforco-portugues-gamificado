@@ -40,15 +40,6 @@ export function ShopModal({
   onUnequip,
 }: ShopModalProps) {
   const [category, setCategory] = useState<ShopTab>("hat");
-  const equippedAvatar =
-    items.find(
-      (item) =>
-        item.category === "avatar" && equippedItemIds.includes(item.id),
-    ) ?? null;
-  const equippedHat =
-    items.find(
-      (item) => item.category === "hat" && equippedItemIds.includes(item.id),
-    ) ?? null;
   const visibleItems =
     category === "inventory"
       ? []
@@ -112,12 +103,6 @@ export function ShopModal({
               const owned = ownedItemIds.includes(item.id);
               const equipped = equippedItemIds.includes(item.id);
               const canAfford = coins >= item.price;
-              const previewAvatarId =
-                item.category === "avatar"
-                  ? item.spriteId
-                  : equippedAvatar?.spriteId ?? "avatar-hero";
-              const previewHatId =
-                item.category === "hat" ? item.spriteId : equippedHat?.spriteId ?? null;
 
               return (
                 <li
@@ -130,13 +115,8 @@ export function ShopModal({
                     .filter(Boolean)
                     .join(" ")}
                 >
-                  <div className="shop-item__preview">
-                    <ItemThumbnail
-                      item={item}
-                      avatarSpriteId={previewAvatarId}
-                      hatSpriteId={previewHatId}
-                      size={48}
-                    />
+                  <div className="shop-item__preview" data-preview-item={item.id}>
+                    <ItemThumbnail item={item} size={48} />
                   </div>
                   <div className="shop-item__info">
                     <strong>{item.name}</strong>

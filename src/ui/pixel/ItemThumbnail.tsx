@@ -4,17 +4,10 @@ import { PlayerAvatar } from "./PlayerAvatar";
 
 interface ItemThumbnailProps {
   readonly item: ShopItem;
-  readonly avatarSpriteId?: string | null;
-  readonly hatSpriteId?: string | null;
   readonly size?: number;
 }
 
-export function ItemThumbnail({
-  item,
-  avatarSpriteId,
-  hatSpriteId,
-  size = 48,
-}: ItemThumbnailProps) {
+export function ItemThumbnail({ item, size = 48 }: ItemThumbnailProps) {
   const imageUrl = resolveSpriteAsset(ASSET_INDEX, item.spriteId);
 
   if (imageUrl) {
@@ -33,8 +26,9 @@ export function ItemThumbnail({
   return (
     <PlayerAvatar
       className="item-thumb item-thumb__sprite"
-      avatarSpriteId={avatarSpriteId}
-      hatSpriteId={hatSpriteId}
+      avatarSpriteId={item.category === "avatar" ? item.spriteId : null}
+      hatSpriteId={item.category === "hat" ? item.spriteId : null}
+      heldSpriteId={item.category === "grimorio" ? item.spriteId : null}
       size={size}
       title={`Prévia de ${item.name}`}
     />

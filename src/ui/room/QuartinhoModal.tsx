@@ -127,12 +127,7 @@ export function QuartinhoModal({
                     .filter(Boolean)
                     .join(" ")}
                 >
-                  <ItemThumbnail
-                    item={item}
-                    avatarSpriteId={avatarSpriteId}
-                    hatSpriteId={hatSpriteId}
-                    size={36}
-                  />
+                  <ItemThumbnail item={item} size={36} />
                   <div className="quartinho__list-info">
                     <strong>{item.name}</strong>
                     <span>{placed ? "No quartinho" : "Guardado"}</span>

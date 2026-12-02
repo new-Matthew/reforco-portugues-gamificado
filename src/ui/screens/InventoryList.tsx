@@ -27,15 +27,6 @@ export function InventoryList({
   onUnequip,
 }: InventoryListProps) {
   const ownedItems = listOwnedItems(items, ownedItemIds);
-  const equippedAvatar =
-    items.find(
-      (item) =>
-        item.category === "avatar" && equippedItemIds.includes(item.id),
-    ) ?? null;
-  const equippedHat =
-    items.find(
-      (item) => item.category === "hat" && equippedItemIds.includes(item.id),
-    ) ?? null;
 
   if (ownedItems.length === 0) {
     return (
@@ -50,12 +41,6 @@ export function InventoryList({
     <ul className="shop__grid" aria-label="Itens do inventário">
       {ownedItems.map((item) => {
         const equipped = equippedItemIds.includes(item.id);
-        const previewAvatarId =
-          item.category === "avatar"
-            ? item.spriteId
-            : equippedAvatar?.spriteId ?? "avatar-hero";
-        const previewHatId =
-          item.category === "hat" ? item.spriteId : equippedHat?.spriteId ?? null;
 
         return (
           <li
@@ -68,13 +53,8 @@ export function InventoryList({
               .filter(Boolean)
               .join(" ")}
           >
-            <div className="shop-item__preview">
-              <ItemThumbnail
-                item={item}
-                avatarSpriteId={previewAvatarId}
-                hatSpriteId={previewHatId}
-                size={48}
-              />
+            <div className="shop-item__preview" data-preview-item={item.id}>
+              <ItemThumbnail item={item} size={48} />
             </div>
             <div className="shop-item__info">
               <strong>{item.name}</strong>
