@@ -103,6 +103,20 @@ export class BonusUnavailableError extends GameError {
   }
 }
 
+export class ArcadeLockedError extends GameError {
+  constructor(courseTitle: string) {
+    super(
+      `O arcade da trilha "${courseTitle}" só abre depois de concluir todas as fases.`,
+    );
+  }
+}
+
+export class ArcadeUnavailableError extends GameError {
+  constructor(courseTitle: string) {
+    super(`A trilha "${courseTitle}" ainda não tem um arcade disponível.`);
+  }
+}
+
 export class InsufficientCoinsError extends GameError {
   constructor(readonly required: number, readonly available: number) {
     super(

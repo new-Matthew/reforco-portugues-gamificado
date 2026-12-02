@@ -31,7 +31,9 @@ import {
   computeTrailLayout,
   trailNodeTop,
 } from "../map/trailLayout";
+import { ArcadeTrailMarker } from "../arcade/ArcadeTrailMarker";
 import { BonusTrailMarker } from "../bonus/BonusTrailMarker";
+import { getArcadeContent } from "../../content/arcade/punctuationArcade";
 import { NpcDialog } from "./NpcDialog";
 import { ShopModal } from "./ShopModal";
 import { InventoryModal } from "./InventoryModal";
@@ -52,6 +54,7 @@ interface MapScreenProps {
   readonly onSelectCourse: (courseId: string) => void;
   readonly onOpenNode: (nodeId: string) => void;
   readonly onPlayBonus: (courseId: string) => void;
+  readonly onPlayArcade: (courseId: string) => void;
   readonly roomItemIds: readonly string[];
   readonly onPurchaseItem: (itemId: string) => void;
   readonly onEquipItem: (itemId: string) => void;
@@ -293,6 +296,7 @@ export function MapScreen({
   onSelectCourse,
   onOpenNode,
   onPlayBonus,
+  onPlayArcade,
   onPurchaseItem,
   onEquipItem,
   onUnequipItem,
@@ -488,12 +492,21 @@ export function MapScreen({
       )}
 
       {activeCourseId && nodes.length > 0 ? (
-        <BonusTrailMarker
-          unlocked={trailComplete}
-          remaining={remainingNodes}
-          claimed={bonusClaimed}
-          onPlay={() => onPlayBonus(activeCourseId)}
-        />
+        getArcadeContent(activeCourseId) ? (
+          <ArcadeTrailMarker
+            unlocked={trailComplete}
+            remaining={remainingNodes}
+            claimed={bonusClaimed}
+            onPlay={() => onPlayArcade(activeCourseId)}
+          />
+        ) : (
+          <BonusTrailMarker
+            unlocked={trailComplete}
+            remaining={remainingNodes}
+            claimed={bonusClaimed}
+            onPlay={() => onPlayBonus(activeCourseId)}
+          />
+        )
       ) : null}
 
       <footer className="map-footer">

@@ -4,6 +4,7 @@ import { TUTORIAL_STEPS } from "../content/tutorialSteps";
 import { PixelButton } from "../ui/pixel/PixelButton";
 import { PixelPanel } from "../ui/pixel/PixelPanel";
 import { RoleSwitcher, type AppRole } from "../ui/pixel/RoleSwitcher";
+import { ArcadeGameModal } from "../ui/arcade/ArcadeGameModal";
 import { BonusGameModal } from "../ui/bonus/BonusGameModal";
 import { LessonScreen } from "../ui/screens/LessonScreen";
 import { MapScreen } from "../ui/screens/MapScreen";
@@ -92,6 +93,7 @@ export function App() {
           onSelectCourse={(courseId) => controller.selectCourse(courseId)}
           onOpenNode={(nodeId) => controller.startNode(nodeId)}
           onPlayBonus={(courseId) => controller.openBonus(courseId)}
+          onPlayArcade={(courseId) => controller.openArcade(courseId)}
           onPurchaseItem={(itemId) => controller.purchaseItem(itemId)}
           onEquipItem={(itemId) => controller.equipItem(itemId)}
           onUnequipItem={(category) => controller.unequipItem(category)}
@@ -134,6 +136,14 @@ export function App() {
           question={snapshot.bonus.question}
           rewardEligible={snapshot.bonus.rewardEligible}
           onFinish={(summary) => controller.finishBonus(summary)}
+        />
+      ) : null}
+
+      {role === "student" && snapshot.arcade ? (
+        <ArcadeGameModal
+          content={snapshot.arcade.content}
+          rewardEligible={snapshot.arcade.rewardEligible}
+          onFinish={(summary) => controller.finishArcade(summary)}
         />
       ) : null}
 

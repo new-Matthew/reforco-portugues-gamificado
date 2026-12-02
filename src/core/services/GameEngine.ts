@@ -1,4 +1,6 @@
 import type {
+  ArcadeContent,
+  ArcadeRoundSummary,
   BonusRoundSummary,
   ContentCatalog,
   Course,
@@ -21,6 +23,8 @@ import type { ProgressStore } from "../ports/ProgressStore";
 import type { Clock, RandomProvider } from "../ports/system";
 import { resolveGameConfig, type GameConfig } from "../config";
 import {
+  ArcadeLockedError,
+  ArcadeUnavailableError,
   BonusLockedError,
   BonusUnavailableError,
   CourseNotFoundError,
@@ -42,6 +46,12 @@ import {
   BonusGame,
   selectLightningQuestion,
 } from "./BonusGame";
+import {
+  ARCADE_COINS_PER_CORRECT,
+  ARCADE_PHRASE_LIMIT,
+  ArcadeGame,
+} from "./ArcadeGame";
+import { getArcadeContent as findArcadeContent } from "../../content/arcade/punctuationArcade";
 import {
   AnswerEvaluatorRegistry,
   createDefaultEvaluatorRegistry,
@@ -398,6 +408,76 @@ export class GameEngine {
       courseId: summary.courseId,
       coinsEarned: creditedAmount,
       lightningCorrect: summary.lightningCorrect === true,
+    });
+    this.events.emit({ type: "progress.changed", player: this.getPlayer() });
+    return this.getPlayer();
+  }
+
+  getArcadeContent(courseId: string): ArcadeContent {
+    const course = this.getCourse(courseId);
+    if (!this.isTrailCompleted(courseId)) {
+      throw new ArcadeLockedError(course.title);
+    }
+    const content = findArcadeContent(courseId);
+    if (!content) {
+      throw new ArcadeUnavailableError(course.title);
+    }
+    return content;
+  }
+
+  isArcadeClaimed(courseId: string): boolean {
+    return this.isBonusClaimed(courseId);
+  }
+
+  createArcadeRound(courseId: string): ArcadeGame {
+    const content = this.getArcadeContent(courseId);
+    const game = new ArcadeGame(content, {
+      clock: this.clock,
+      random: this.random,
+      rewardEligible: !this.isArcadeClaimed(courseId),
+    });
+    game.start();
+    return game;
+  }
+
+  claimArcadeRound(summary: ArcadeRoundSummary): PlayerProgress {
+    const course = this.getCourse(summary.courseId);
+    if (!this.isTrailCompleted(summary.courseId)) {
+      throw new ArcadeLockedError(course.title);
+    }
+
+    const alreadyClaimed = this.isArcadeClaimed(summary.courseId);
+    const amount = Math.min(
+      ARCADE_PHRASE_LIMIT * ARCADE_COINS_PER_CORRECT,
+      Math.max(0, Math.floor(summary.totalCoins)),
+    );
+    const creditedAmount = alreadyClaimed ? 0 : amount;
+
+    if (alreadyClaimed) {
+      this.events.emit({
+        type: "arcade.completed",
+        courseId: summary.courseId,
+        coinsEarned: 0,
+        correctCount: summary.correctCount,
+      });
+      return this.getPlayer();
+    }
+    if (creditedAmount === 0) return this.getPlayer();
+
+    this.player = {
+      ...this.player,
+      coins: this.player.coins + creditedAmount,
+      bonusClaimedCourseIds: [
+        ...this.player.bonusClaimedCourseIds,
+        summary.courseId,
+      ],
+    };
+    this.persist();
+    this.events.emit({
+      type: "arcade.completed",
+      courseId: summary.courseId,
+      coinsEarned: creditedAmount,
+      correctCount: summary.correctCount,
     });
     this.events.emit({ type: "progress.changed", player: this.getPlayer() });
     return this.getPlayer();

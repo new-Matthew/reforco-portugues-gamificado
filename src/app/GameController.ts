@@ -1,5 +1,7 @@
 import type {
   AnswerFeedback,
+  ArcadeContent,
+  ArcadeRoundSummary,
   BonusRoundSummary,
   Course,
   CourseSummary,
@@ -34,6 +36,12 @@ export interface BonusPrompt {
   readonly rewardEligible: boolean;
 }
 
+export interface ArcadePrompt {
+  readonly courseId: string;
+  readonly content: ArcadeContent;
+  readonly rewardEligible: boolean;
+}
+
 export interface ControllerSnapshot {
   readonly status: ControllerStatus;
   readonly error: string | null;
@@ -56,6 +64,7 @@ export interface ControllerSnapshot {
   readonly outcome: LessonOutcome | null;
   readonly nextNode: MapNode | null;
   readonly bonus: BonusPrompt | null;
+  readonly arcade: ArcadePrompt | null;
   readonly tutorial: TutorialState;
 }
 
@@ -71,6 +80,7 @@ export class GameController {
   private feedback: AnswerFeedback | null = null;
   private outcome: LessonOutcome | null = null;
   private bonus: BonusPrompt | null = null;
+  private arcade: ArcadePrompt | null = null;
   private initPromise: Promise<void> | null = null;
 
   constructor(engine: GameEngine, tutorial: TutorialSession) {
@@ -116,6 +126,7 @@ export class GameController {
     this.feedback = null;
     this.outcome = null;
     this.bonus = null;
+    this.arcade = null;
     this.emit();
   }
 
@@ -288,6 +299,38 @@ export class GameController {
     this.emit();
   }
 
+  openArcade(courseId: string): void {
+    try {
+      const content = this.engine.getArcadeContent(courseId);
+      this.arcade = {
+        courseId,
+        content,
+        rewardEligible: !this.engine.isArcadeClaimed(courseId),
+      };
+      this.error = null;
+    } catch (error: unknown) {
+      this.arcade = null;
+      this.error = toMessage(error);
+    }
+    this.emit();
+  }
+
+  closeArcade(): void {
+    this.arcade = null;
+    this.emit();
+  }
+
+  finishArcade(summary: ArcadeRoundSummary): void {
+    try {
+      this.engine.claimArcadeRound(summary);
+      this.arcade = null;
+      this.error = null;
+    } catch (error: unknown) {
+      this.error = toMessage(error);
+    }
+    this.emit();
+  }
+
   purchaseItem(itemId: string): void {
     try {
       this.engine.purchaseItem(itemId);
@@ -337,6 +380,7 @@ export class GameController {
     this.feedback = null;
     this.outcome = null;
     this.bonus = null;
+    this.arcade = null;
     this.emit();
   }
 
@@ -346,6 +390,7 @@ export class GameController {
     this.feedback = null;
     this.outcome = null;
     this.bonus = null;
+    this.arcade = null;
     this.emit();
   }
 
@@ -406,6 +451,7 @@ export class GameController {
       outcome: this.outcome,
       nextNode: this.resolveNextNode(nodes, unlockedNodeIds),
       bonus: this.bonus,
+      arcade: this.arcade,
       tutorial: this.tutorial.getState(),
     };
   }

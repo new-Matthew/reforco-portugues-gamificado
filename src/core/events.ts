@@ -20,6 +20,12 @@ export type GameEvent =
       readonly coinsEarned: number;
       readonly lightningCorrect: boolean;
     }
+  | {
+      readonly type: "arcade.completed";
+      readonly courseId: string;
+      readonly coinsEarned: number;
+      readonly correctCount: number;
+    }
   | { readonly type: "progress.changed"; readonly player: PlayerProgress }
   | {
       readonly type: "shop.purchased";
