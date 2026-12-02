@@ -1,14 +1,15 @@
 /**
  * Assets are discovered automatically from `src/assets/`.
  *
- * To add a new image, just drop the PNG/WebP/GIF file in `src/assets/`.
+ * To add a new image, just drop the PNG/WebP/GIF file in `src/assets/` or in
+ * any of its subfolders.
  * The importer below maps it by file name, and Vite rewrites the URL for the
  * production bundle, so GitHub Pages keeps working with the relative `base`.
  *
  * The Professora Thaís dialog portrait is imported directly in
  * `TeacherAvatar.tsx` from `personagem-tutorial.jpeg`.
  */
-const ASSET_MODULES = import.meta.glob("../assets/*.{png,webp,gif}", {
+const ASSET_MODULES = import.meta.glob("../assets/**/*.{png,webp,gif}", {
   eager: true,
   query: "?url",
   import: "default",
@@ -30,6 +31,12 @@ export const SPRITE_ASSET_FILES: Readonly<Record<string, string>> = {
   "cadeira-balanco": "Cadeira de balanço de vime pixel art.png",
   ventilador: "Ventilador Pixelado com Adesivos Coloridos.png",
   garrafinha: "Garrafinha Magenta de Super-heroína em Pixel Art.png",
+  arvore: "Arvore de Natal Decorada.png",
+  "arvore-natal": "Arvore de Natal Decorada.png",
+  "arvore-de-natal": "Arvore de Natal Decorada.png",
+  banco: "Banquinho Dobrável Amarelo.png",
+  banquinho: "Banquinho Dobrável Amarelo.png",
+  "banco-dobravel": "Banquinho Dobrável Amarelo.png",
 };
 
 export type AssetIndex = Readonly<Record<string, string>>;

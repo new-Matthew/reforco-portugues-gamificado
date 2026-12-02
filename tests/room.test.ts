@@ -55,6 +55,16 @@ describe("Quartinho — catálogo e assets", () => {
       category: "quarto",
       spriteId: "garrafinha",
     });
+    expect(byId.get("arvore")).toMatchObject({
+      price: 600,
+      category: "quarto",
+      spriteId: "arvore",
+    });
+    expect(byId.get("banco")).toMatchObject({
+      price: 250,
+      category: "quarto",
+      spriteId: "banco",
+    });
     expect(byId.get("borocoxinha")?.price).toBe(300);
 
     for (const id of [
@@ -62,6 +72,8 @@ describe("Quartinho — catálogo e assets", () => {
       "ventilador",
       "garrafinha",
       "borocoxinha",
+      "arvore",
+      "banco",
     ]) {
       expect(ROOM_SLOTS[id]).toBeDefined();
     }
@@ -75,6 +87,8 @@ describe("Quartinho — catálogo e assets", () => {
         "/assets/ventilador.png",
       "../assets/Garrafinha Magenta de Super-heroína em Pixel Art.png":
         "/assets/garrafinha.png",
+      "../assets/Arvore de Natal Decorada.png": "/assets/arvore.png",
+      "../assets/Banquinho Dobrável Amarelo.png": "/assets/banco.png",
     });
 
     expect(resolveSpriteAsset(index, "cadeira-balanco")).toBe(
@@ -86,6 +100,8 @@ describe("Quartinho — catálogo e assets", () => {
     expect(resolveSpriteAsset(index, "garrafinha")).toBe(
       "/assets/garrafinha.png",
     );
+    expect(resolveSpriteAsset(index, "arvore")).toBe("/assets/arvore.png");
+    expect(resolveSpriteAsset(index, "banco")).toBe("/assets/banco.png");
   });
 });
 

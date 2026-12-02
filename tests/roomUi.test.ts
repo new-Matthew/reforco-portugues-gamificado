@@ -18,8 +18,14 @@ function renderQuartinho(): string {
   return renderToStaticMarkup(
     createElement(QuartinhoModal, {
       items: DEFAULT_SHOP_CATALOG,
-      ownedItemIds: ["cadeira-balanco", "ventilador", "garrafinha"],
-      roomItemIds: ["cadeira-balanco", "garrafinha"],
+      ownedItemIds: [
+        "cadeira-balanco",
+        "ventilador",
+        "garrafinha",
+        "arvore",
+        "banco",
+      ],
+      roomItemIds: ["cadeira-balanco", "garrafinha", "arvore", "banco"],
       avatarSpriteId: "avatar-hero",
       hatSpriteId: null,
       heldSpriteId: "borocoxinha",
@@ -44,6 +50,7 @@ function renderMap(): string {
       onSelectCourse: () => {},
       onOpenNode: () => {},
       onPlayBonus: () => {},
+      onPlayArcade: () => {},
       onPurchaseItem: () => {},
       onEquipItem: () => {},
       onUnequipItem: () => {},
@@ -66,9 +73,15 @@ describe("Quartinho — interface", () => {
     expect(markup).toContain("player-avatar");
     expect(markup).toContain('data-room-item="cadeira-balanco"');
     expect(markup).toContain('data-room-item="garrafinha"');
+    expect(markup).toContain('data-room-item="arvore"');
+    expect(markup).toContain('data-room-item="banco"');
     expect(markup).not.toContain('data-room-item="ventilador"');
     expect(markup).toContain("left:5%");
     expect(markup).toContain("z-index:3");
+    expect(markup).toContain("left:40%");
+    expect(markup).toContain("z-index:1");
+    expect(markup).toContain("left:78%");
+    expect(markup).toContain("z-index:4");
   });
 
   it("lista os itens possuídos com ação de colocar ou guardar", () => {
@@ -76,6 +89,8 @@ describe("Quartinho — interface", () => {
 
     expect(markup).toContain('data-room-toggle="cadeira-balanco"');
     expect(markup).toContain('data-room-toggle="ventilador"');
+    expect(markup).toContain('data-room-toggle="arvore"');
+    expect(markup).toContain('data-room-toggle="banco"');
     expect(markup).toContain("Guardar");
     expect(markup).toContain("Colocar");
   });

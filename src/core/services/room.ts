@@ -19,6 +19,8 @@ export const ROOM_SLOTS: Readonly<Record<string, RoomSlot>> = {
   ventilador: { x: 80, y: 24, z: 4, width: 15 },
   garrafinha: { x: 69, y: 63, z: 5, width: 8 },
   borocoxinha: { x: 27, y: 65, z: 5, width: 15 },
+  arvore: { x: 40, y: 3, z: 1, width: 20 },
+  banco: { x: 78, y: 50, z: 4, width: 16 },
 };
 
 const FALLBACK_SLOTS: readonly RoomSlot[] = [

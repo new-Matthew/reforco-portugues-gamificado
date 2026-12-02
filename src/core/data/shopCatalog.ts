@@ -102,4 +102,22 @@ export const DEFAULT_SHOP_CATALOG: readonly ShopItem[] = [
     category: "quarto",
     spriteId: "garrafinha",
   },
+  {
+    id: "arvore",
+    name: "Árvore de Natal Decorada",
+    description:
+      "Uma árvore de Natal toda enfeitada pra deixar teu quartinho no clima de festa, com estrela no topo e tudo.",
+    price: 600,
+    category: "quarto",
+    spriteId: "arvore",
+  },
+  {
+    id: "banco",
+    name: "Banco Dobrável Amarelo",
+    description:
+      "Um banco amarelo dobrável pra tu sentar e descansar a perna entre uma lição e outra, sem ocupar espaço.",
+    price: 250,
+    category: "quarto",
+    spriteId: "banco",
+  },
 ];
