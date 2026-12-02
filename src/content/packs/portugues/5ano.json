@@ -2,8 +2,8 @@
   "id": "portugues-5ano",
   "subject": "portugues",
   "title": "Língua Portuguesa · 5º Ano",
-  "description": "Trilha pedagógica gradual para o 5º ano estruturada pela Taxonomia de Bloom: Reconhecimento, Compreensão, Aplicação, Análise e Domínio em ortografia, acentuação, morfologia, verbos, sintaxe e leitura crítica.",
-  "version": "2.0.0",
+  "description": "Trilha pedagógica gradual para o 5º ano, com questões revisadas em linguagem escolar, contextualizadas e distribuídas em cinco níveis: reconhecimento, compreensão, aplicação, análise e domínio.",
+  "version": "2.1.0",
   "locale": "pt-BR",
   "nodes": [
     {
@@ -12,8 +12,13 @@
       "subtitle": "R/RR, S/SS, M antes de P/B e sons do X",
       "chapter": "Módulo 01 · Ortografia em contexto",
       "icon": "npc",
-      "position": { "x": 0, "y": 0 },
-      "unlock": { "requires": [] },
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "unlock": {
+        "requires": []
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -21,7 +26,10 @@
           "Aqui tu vai reconhecer X com som de CH, SS entre vogais, M antes de P e B e palavras com enx-."
         ]
       },
-      "reward": { "itemId": "p5-selo-ortografia", "label": "Selo de Regularidade Ortográfica" },
+      "reward": {
+        "itemId": "p5-selo-ortografia",
+        "label": "Selo de Regularidade Ortográfica"
+      },
       "lesson": {
         "id": "lesson-p5-ort-f1",
         "title": "Dominar os padrões ortográficos fundamentais",
@@ -31,69 +39,122 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-ort-f1-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Em qual das palavras a letra X representa o mesmo fonema (som) que o dígrafo CH em 'chuva'?",
+            "prompt": "[Nível 1 · Reconhecimento] Em qual palavra o X tem o mesmo som de CH em “chuva”?",
             "choices": [
-              { "id": "a", "label": "enxada" },
-              { "id": "b", "label": "exame" },
-              { "id": "c", "label": "táxi" },
-              { "id": "d", "label": "próximo" }
+              {
+                "id": "a",
+                "label": "enxame"
+              },
+              {
+                "id": "b",
+                "label": "exato"
+              },
+              {
+                "id": "c",
+                "label": "táxi"
+              },
+              {
+                "id": "d",
+                "label": "máximo"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Na palavra 'enxada', o X soa como /ch/. Em 'exame' soa como /z/, em 'táxi' como /ks/ e em 'próximo' como /s/.",
-            "dicaCearense": "Repara no chiado da palavra, macho: 'enxada' chia igualzinho a 'chuva'."
+            "explanation": "Em “enxame”, X tem som de /ch/. Nas outras, o X tem outros sons.",
+            "dicaCearense": "Leia em voz alta: enxame e chuva têm um chiado parecido.",
+            "id": "p5-ort-f1-q1"
           },
           {
-            "id": "p5-ort-f1-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Por que a palavra 'compasso' é escrita com SS e não apenas com um S?",
+            "prompt": "[Nível 2 · Compreensão] Por que escrevemos “passar” com SS?",
             "choices": [
-              { "id": "a", "label": "Porque um S sozinho entre duas vogais teria som de Z; para manter o som de S forte é necessário dobrar." },
-              { "id": "b", "label": "Porque toda palavra terminada em 'asso' exige obrigatoriamente duas letras S." },
-              { "id": "c", "label": "Porque o S nunca pode aparecer sozinho no meio de palavras da língua portuguesa." },
-              { "id": "d", "label": "Porque o dígrafo SS é usado sempre que a palavra anterior for um substantivo masculino." }
+              {
+                "id": "a",
+                "label": "Porque, entre vogais, SS representa o som de /s/; um S nessa posição costuma ter som de /z/."
+              },
+              {
+                "id": "b",
+                "label": "Porque todos os verbos terminam com SS."
+              },
+              {
+                "id": "c",
+                "label": "Porque SS só aparece no início das palavras."
+              },
+              {
+                "id": "d",
+                "label": "Porque a palavra tem mais de duas sílabas."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Entre duas vogais, a letra S assume som de /z/ (como em 'mesa'). Para representar o fonema /s/ forte nesse ambiente, usa-se o dígrafo SS.",
-            "dicaCearense": "Se deixar só um S no meio de duas vogais, ele vira Z num estalo! Pra manter o som forte, dobra ele!"
+            "explanation": "Em “passar”, SS mantém o som de /s/ entre vogais.",
+            "dicaCearense": "Compare “passar” e “casar”: o S entre vogais pode soar como Z.",
+            "id": "p5-ort-f1-q2"
           },
           {
-            "id": "p5-ort-f1-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Complete as lacunas com M ou N: 'No fim da tarde, o vaqueiro pegou a la___terna, subiu na ra___pa e foi ver o ca___to do açude.'",
+            "prompt": "[Nível 3 · Aplicação] Complete: “A ___ estava cheia; o ___ da árvore caiu no chão.”",
             "choices": [
-              { "id": "a", "label": "N – M – N" },
-              { "id": "b", "label": "M – M – N" },
-              { "id": "c", "label": "N – N – M" },
-              { "id": "d", "label": "M – N – M" }
+              {
+                "id": "a",
+                "label": "lanterna / galho"
+              },
+              {
+                "id": "b",
+                "label": "lamterna / galho"
+              },
+              {
+                "id": "c",
+                "label": "lanterna / gualho"
+              },
+              {
+                "id": "d",
+                "label": "lanterna / galio"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Em la(n)terna (antes de T) e ca(n)to (antes de T) usa-se N. Já em ra(m)pa usa-se M porque vem antes da letra P.",
-            "dicaCearense": "Oxe, olha bem pra letra que vem logo depois do espaço! Só entra M se vier P ou B."
+            "explanation": "“Lanterna” e “galho” são as grafias corretas. M aparece antes de P e B; N aparece em outros contextos, como antes de T.",
+            "dicaCearense": "Observe cada palavra e confira sua escrita; não basta escolher pela pronúncia.",
+            "id": "p5-ort-f1-q3"
           },
           {
-            "id": "p5-ort-f1-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das opções apresentam TODAS as palavras escritas em total conformidade com as normas ortográficas?",
+            "prompt": "[Nível 4 · Análise] Qual alternativa contém uma palavra escrita incorretamente?",
             "choices": [
-              { "id": "a", "label": "carrossel · assombro · enxaguar" },
-              { "id": "b", "label": "descer · pretensioso · exceção" },
-              { "id": "c", "label": "canpanha · travesseiro · exausto" },
-              { "id": "d", "label": "ansioso · enxame · passagem" }
+              {
+                "id": "a",
+                "label": "carrossel · assombro · enxaguar"
+              },
+              {
+                "id": "b",
+                "label": "descer · pretensioso · exceção"
+              },
+              {
+                "id": "c",
+                "label": "canpanha · travesseiro · exausto"
+              },
+              {
+                "id": "d",
+                "label": "ansioso · enxame · passagem"
+              }
             ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "A opção C erra ao grafar 'canpanha' (o correto é 'campanha', com M antes de P). As demais opções estão impecáveis.",
-            "dicaCearense": "Olha bem o arrumado de cada alternativa: tem uma pegadinha de M antes de P ali na C!"
+            "correctChoiceIds": [
+              "c"
+            ],
+            "explanation": "A alternativa C apresenta 'canpanha', incorreta: o certo é 'campanha', com M antes de P. As demais palavras estão corretas.",
+            "dicaCearense": "Antes de P, usamos M: campanha. Revise cada palavra da lista.",
+            "id": "p5-ort-f1-q4"
           },
           {
-            "id": "p5-ort-f1-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Complete com a palavra que define um grande grupo de abelhas (coletivo), lembrando que após a sílaba inicial 'en-' emprega-se a letra X.",
-            "placeholder": "Digite a palavra correta",
-            "acceptedAnswers": ["enxame", "o enxame", "enxame."],
-            "explanation": "A palavra correta é 'enxame', grafada com X segundo a regra após o prefixo/sílaba inicial 'en-'.",
-            "dicaCearense": "Depois de 'en-', o normal é X mandar ver! Escreve sem medo de errar."
+            "prompt": "[Nível 5 · Domínio] Escreva o coletivo que nomeia um grupo de abelhas.",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "enxame",
+              "o enxame"
+            ],
+            "explanation": "Enxame é o coletivo de abelhas.",
+            "dicaCearense": "Grupo de abelhas recebe o nome de enxame.",
+            "id": "p5-ort-f1-q5"
           }
         ]
       }
@@ -104,8 +165,15 @@
       "subtitle": "Casos especiais: X após ditongo, derivados e homófonos",
       "chapter": "Módulo 01 · Ortografia em contexto",
       "icon": "star",
-      "position": { "x": 2, "y": 1 },
-      "unlock": { "requires": ["p5-ort-f1"] },
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "unlock": {
+        "requires": [
+          "p5-ort-f1"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -113,7 +181,10 @@
           "Presta atenção na família das palavras e no contexto para não cair nas armadilhas da escrita."
         ]
       },
-      "reward": { "itemId": "p5-selo-historia", "label": "Selo de Ortografia Contextual" },
+      "reward": {
+        "itemId": "p5-selo-historia",
+        "label": "Selo de Ortografia Contextual"
+      },
       "lesson": {
         "id": "lesson-p5-ort-f2",
         "title": "Ortografia reflexiva no texto",
@@ -123,161 +194,124 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-ort-f2-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Leia a oração: 'Após o almoço, guardamos o queijo e a ameixa na gaveta limpa.' Qual palavra exemplifica o uso de X após ditongo?",
+            "prompt": "[Nível 1 · Reconhecimento] Em qual palavra o X aparece depois do ditongo EI?",
             "choices": [
-              { "id": "a", "label": "ameixa" },
-              { "id": "b", "label": "almoço" },
-              { "id": "c", "label": "queijo" },
-              { "id": "d", "label": "limpa" }
+              {
+                "id": "a",
+                "label": "ameixa"
+              },
+              {
+                "id": "b",
+                "label": "caderno"
+              },
+              {
+                "id": "c",
+                "label": "janela"
+              },
+              {
+                "id": "d",
+                "label": "chuveiro"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Em 'ameixa', o X vem logo após o ditongo 'ei'. A regra prescreve o uso de X após ditongos (ex.: peixe, faixa, ameixa).",
-            "dicaCearense": "Ditongo é o encontro de duas vogais na mesma sílaba. Achou 'ei'? O X vem atrás sorrindo!"
+            "explanation": "Em ameixa, o X vem depois do ditongo EI.",
+            "dicaCearense": "Procure duas vogais pronunciadas na mesma sílaba antes do X.",
+            "id": "p5-ort-f2-q1"
           },
           {
-            "id": "p5-ort-f2-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Por que 'mexer' é grafado com X, enquanto 'encher' se escreve com CH?",
+            "prompt": "[Nível 2 · Compreensão] Leia as duas frases a seguir e escolha a opção que preenche corretamente as lacunas:\n\n1. “Antes de servir o suco, vamos ___ bem a jarra para o açúcar dissolver.”\n2. “Não deixe o copo transbordar; pare de ___ quando chegar na marca.”",
             "choices": [
-              { "id": "a", "label": "A grafia de 'mexer' com X é fixada pela tradição e pela etimologia; 'encher' deriva de 'cheio' e preserva o CH da raiz." },
-              { "id": "b", "label": "Porque 'mexer' é um substantivo e 'encher' é um verbo transitivo direto." },
-              { "id": "c", "label": "Porque a letra X não pode ser usada diante da vogal E em verbos de ação." },
-              { "id": "d", "label": "Não há motivo gramatical; trata-se apenas de uma exceção arbitrária." }
+              {
+                "id": "a",
+                "label": "1. mexer / 2. encher"
+              },
+              {
+                "id": "b",
+                "label": "1. mecher / 2. enxer"
+              },
+              {
+                "id": "c",
+                "label": "1. mexer / 2. enxer"
+              },
+              {
+                "id": "d",
+                "label": "1. mecher / 2. encher"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "'Mexer' e 'mexilhão' são grafados com X por tradição etimológica, não por uma regra geral de 'me-'. Já 'encher' provém da família de 'cheio', conservando o CH do radical.",
-            "dicaCearense": "Família de palavra é coisa forte! Quem é filho de 'cheio' não troca CH por X de jeito nenhum."
+            "explanation": "A forma correta é “mexer” (com X, por convenção ortográfica) e “encher” (com CH, ligado à família de “cheio”).",
+            "dicaCearense": "Observe como cada palavra se comporta no uso e puxe a família da palavra quando surgir dúvida.",
+            "id": "p5-ort-f2-q2"
           },
           {
-            "id": "p5-ort-f2-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Identifique a alternativa que preenche adequadamente a frase: 'Espero que eles ___ logo, pois a ___ para o sertão será longa.'",
+            "prompt": "[Nível 3 · Aplicação] Complete corretamente: “Espero que eles ___ amanhã. A ___ será longa.”",
             "choices": [
-              { "id": "a", "label": "viajem (verbo com J) / viagem (substantivo com G)" },
-              { "id": "b", "label": "viagem (verbo com G) / viajem (substantivo com J)" },
-              { "id": "c", "label": "viajem (verbo com J) / viajem (substantivo com J)" },
-              { "id": "d", "label": "viagem (verbo com G) / viagem (substantivo com G)" }
+              {
+                "id": "a",
+                "label": "viajem / viagem"
+              },
+              {
+                "id": "b",
+                "label": "viagem / viajem"
+              },
+              {
+                "id": "c",
+                "label": "viajem / viajem"
+              },
+              {
+                "id": "d",
+                "label": "viagem / viagem"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "A forma verbal do presente do subjuntivo (que eles viajem) é grafada com J. O substantivo que nomeia o deslocamento (a viagem) é grafado com G.",
-            "dicaCearense": "Quando for ação de viajar, bota J de 'já vou'! Quando tiver 'a' na frente (substantivo), vai de G."
+            "explanation": "Viajem é forma verbal (que eles viajem); viagem é substantivo.",
+            "dicaCearense": "Identifique a ação na primeira lacuna e o nome na segunda.",
+            "id": "p5-ort-f2-q3"
           },
           {
-            "id": "p5-ort-f2-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Analise as afirmações sobre homófonos e grafias semelhantes e assinale as verdadeiras:",
+            "prompt": "[Nível 4 · Análise] Marque as afirmações corretas.",
             "choices": [
-              { "id": "a", "label": "'Concerto' com C refere-se a espetáculo musical ou harmonia." },
-              { "id": "b", "label": "'Conserto' com S significa reparo, restauração ou ajuste." },
-              { "id": "c", "label": "As palavras 'sessão' (reunião/cinema) e 'seção' (divisão/repartição) têm significados idênticos." },
-              { "id": "d", "label": "Em 'cenoura' e 'senado', o som de /s/ inicial é grafado por letras distintas." }
+              {
+                "id": "a",
+                "label": "“Concerto” pode se referir a apresentação musical."
+              },
+              {
+                "id": "b",
+                "label": "“Conserto” pode significar reparo."
+              },
+              {
+                "id": "c",
+                "label": "“Sessão” e “seção” têm sempre o mesmo significado."
+              },
+              {
+                "id": "d",
+                "label": "“Censo” (levantamento) e “senso” (juízo) têm grafias e sentidos diferentes."
+              }
             ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "A afirmação C está errada porque 'sessão' (espaço de tempo de uma reunião ou filme) e 'seção' (departamento, corte) possuem sentidos completamente diferentes.",
-            "dicaCearense": "Concerto com C é de cantor e violino; conserto com S é de sapato furado. Não confunde!"
+            "correctChoiceIds": [
+              "a",
+              "b",
+              "d"
+            ],
+            "explanation": "Concerto, conserto e sessão/seção/censo/senso têm grafias e significados distintos.",
+            "dicaCearense": "Compare o significado de cada palavra com o contexto.",
+            "id": "p5-ort-f2-q4"
           },
           {
-            "id": "p5-ort-f2-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Escreva o substantivo derivado do adjetivo 'limpo' que nomeia o ato de higienizar (dica: termina com o sufixo -eza).",
-            "placeholder": "Digite a palavra",
-            "acceptedAnswers": ["limpeza", "a limpeza", "limpeza."],
-            "explanation": "Substantivos abstratos derivados de adjetivos são grafados com Z no sufixo -eza (limpo -> limpeza; belo -> beleza).",
-            "dicaCearense": "Vem de adjetivo e termina com som de 'eza'? O Z carimba a resposta na hora!"
-          }
-        ]
-      }
-    },
-    {
-      "id": "p5-ort-f3",
-      "title": "Fase 3 · Edição e diagnóstico textual",
-      "subtitle": "Identificar equívocos e consolidar a norma culta",
-      "chapter": "Módulo 01 · Ortografia em contexto",
-      "icon": "chest",
-      "position": { "x": 1, "y": 2 },
-      "unlock": { "requires": ["p5-ort-f2"] },
-      "npc": {
-        "speaker": "Professora Thaís",
-        "lines": [
-          "Agora é papel de revisor! Vais corrigir compaixão, ascender, membro, ansioso e campinho no texto.",
-          "Passe o pente fino nas palavras e mostre que sua ortografia é afiada."
-        ]
-      },
-      "reward": { "itemId": "p5-bau-ortografia", "label": "Baú do Mestre da Ortografia" },
-      "lesson": {
-        "id": "lesson-p5-ort-f3",
-        "title": "Correção, crítica e reconstrução ortográfica",
-        "intro": "Avalie períodos inteiros, localize inconsistências e restaure a grafia padrão com autonomia.",
-        "xpReward": 60,
-        "coinReward": 16,
-        "requiredCorrectRatio": 0.8,
-        "questions": [
-          {
-            "id": "p5-ort-f3-q1",
-            "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] No período 'O garoto sentiu um cansaço imenso, mas teve compaixão dos viajantes', qual palavra apresenta o som de CH grafado com X?",
-            "choices": [
-              { "id": "a", "label": "compaixão" },
-              { "id": "b", "label": "cansaço" },
-              { "id": "c", "label": "imenso" },
-              { "id": "d", "label": "viajantes" }
+            "prompt": "[Nível 5 · Domínio] Escreva o substantivo formado de “limpo” que nomeia o ato ou resultado de limpar.",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "limpeza",
+              "a limpeza"
             ],
-            "correctChoiceId": "a",
-            "explanation": "Na palavra 'compaixão', a letra X representa o fonema /ʃ/ (som de CH), enquanto 'cansaço' usa Ç e 'imenso' usa S.",
-            "dicaCearense": "Compaixão tem o X fazendo som de chiado suave. Reconheceu?"
-          },
-          {
-            "id": "p5-ort-f3-q2",
-            "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Em 'O pesquisador hesitou antes de ascender a tocha', qual é a razão para o emprego do dígrafo SC em 'ascender'?",
-            "choices": [
-              { "id": "a", "label": "'Ascender' provém do latim e significa subir/elevar-se; já 'acender' (sem S) significa atear fogo/iluminar." },
-              { "id": "b", "label": "O dígrafo SC é obrigatório em todos os verbos no infinitivo da língua portuguesa." },
-              { "id": "c", "label": "Trata-se de um erro de digitação, pois não existem palavras com SC em início de raiz no português." },
-              { "id": "d", "label": "O S antes de C serve apenas para alongar a pronúncia da vogal anterior." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "Existe diferença semântica crucial: 'acender' é ligar/fazer arder a chama; 'ascender' (com SC) é subir, ascender aos céus.",
-            "dicaCearense": "Acender a fogueira não tem S! Ascender na vida com esforço tem SC de subida!"
-          },
-          {
-            "id": "p5-ort-f3-q3",
-            "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Qual das reescritas a seguir corrige perfeitamente todas as falhas ortográficas da frase original: 'O menbro da equipe ficou ancioso com a escuridão do canpinho.'?",
-            "choices": [
-              { "id": "a", "label": "O membro da equipe ficou ansioso com a escuridão do campinho." },
-              { "id": "b", "label": "O menbro da equipe ficou ansioso com a escuridão do campinho." },
-              { "id": "c", "label": "O membro da equipe ficou ancioso com a escuridão do canpinho." },
-              { "id": "d", "label": "O membro da equipe ficou ançioso com a escuridão do campinho." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "As correções necessárias eram: 'membro' (M antes de B), 'ansioso' (com S) e 'campinho' (M antes de P).",
-            "dicaCearense": "Cuidado com 'ansioso': é com S de sossego (ou da falta dele)! E M antes de P e B sempre."
-          },
-          {
-            "id": "p5-ort-f3-q4",
-            "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das seguintes orações NÃO possuem nenhum desvio quanto às regras ortográficas?",
-            "choices": [
-              { "id": "a", "label": "Eles trouxeram as caixas de ferramentas para a oficina." },
-              { "id": "b", "label": "O excesso de bagagem causou grande comoção entre os passageiros." },
-              { "id": "c", "label": "A compreenção das regras exige atençao constante." },
-              { "id": "d", "label": "O professor explicou a diferença entre paroxítonas e proparoxítonas." }
-            ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "A frase C contém dois erros graves: o correto é 'compreensão' (com S) e 'atenção' (com til no A). As frases A, B e D estão perfeitas.",
-            "dicaCearense": "Em 'compreensão', o som de /s/ é com S! Na C o autor vacilou duas vezes."
-          },
-          {
-            "id": "p5-ort-f3-q5",
-            "type": "text",
-            "prompt": "[Nível 5 · Domínio] Na oração 'Aquele rapaz é muito compasivo com os animais', há uma palavra com erro de grafia. Escreva apenas essa palavra corrigida:",
-            "placeholder": "Digite a palavra corrigida",
-            "acceptedAnswers": ["compassivo", "compassivo."],
-            "explanation": "A grafia correta é 'compassivo', com dígrafo SS entre as vogais A e I para manter o som forte de S.",
-            "dicaCearense": "Entre duas vogais, se quer som de S tem que dobrar! Escreve 'compassivo' com convicção."
+            "explanation": "Limpeza é escrita com Z e deriva de limpo.",
+            "dicaCearense": "A palavra termina com -eza/-ez em muitos substantivos derivados; nesta, limpeza.",
+            "id": "p5-ort-f2-q5"
           }
         ]
       }
@@ -288,8 +322,15 @@
       "subtitle": "Identificar e classificar a sílaba forte",
       "chapter": "Módulo 02 · Acentuação e tonicidade",
       "icon": "npc",
-      "position": { "x": 0, "y": 0 },
-      "unlock": { "requires": ["p5-ort-f3"] },
+      "position": {
+        "x": 2,
+        "y": 0
+      },
+      "unlock": {
+        "requires": [
+          "p5-ort-f2"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -297,7 +338,10 @@
           "Vamos localizar a tônica em projetor, horizonte, médico e maracujá pra nunca mais errar um acento!"
         ]
       },
-      "reward": { "itemId": "p5-selo-tonica", "label": "Selo de Maestria em Tonicidade" },
+      "reward": {
+        "itemId": "p5-selo-tonica",
+        "label": "Selo de Maestria em Tonicidade"
+      },
       "lesson": {
         "id": "lesson-p5-acen-f1",
         "title": "Mapear a intensidade sonora das palavras",
@@ -307,69 +351,124 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-acen-f1-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Ao pronunciar a palavra 'projetor', qual sílaba soa com maior intensidade?",
+            "prompt": "[Nível 1 · Reconhecimento] Em “computador”, qual sílaba é pronunciada com mais força?",
             "choices": [
-              { "id": "a", "label": "tor (a última)" },
-              { "id": "b", "label": "je (a penúltima)" },
-              { "id": "c", "label": "pro (a antepenúltima)" },
-              { "id": "d", "label": "Todas têm exatamente a mesma intensidade sonora." }
+              {
+                "id": "a",
+                "label": "dor"
+              },
+              {
+                "id": "b",
+                "label": "pu"
+              },
+              {
+                "id": "c",
+                "label": "com"
+              },
+              {
+                "id": "d",
+                "label": "ta"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "A sílaba tônica de 'projetor' é 'tor'. Como é a última sílaba, trata-se de uma palavra oxítona.",
-            "dicaCearense": "Chama a palavra como se estivesse chamando o vizinho no portão: 'Ô projetooor!' A que você esticar mais é a tônica!"
+            "explanation": "Com-pu-ta-DOR: a última sílaba é tônica.",
+            "dicaCearense": "Pronuncie a palavra devagar e identifique a sílaba mais forte.",
+            "id": "p5-acen-f1-q1"
           },
           {
-            "id": "p5-acen-f1-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Por que a palavra 'horizonte' é classificada como paroxítona, mesmo não recebendo acento gráfico?",
+            "prompt": "[Nível 2 · Compreensão] “Caderno” é paroxítona porque…",
             "choices": [
-              { "id": "a", "label": "Porque a sílaba tônica é 'zon' (penúltima), e nem toda paroxítona leva acento gráfico no português." },
-              { "id": "b", "label": "Porque só recebem acento gráfico as palavras que terminam em consoantes nasais." },
-              { "id": "c", "label": "Porque apenas as proparoxítonas possuem sílaba tônica real." },
-              { "id": "d", "label": "Trata-se de um erro da língua, pois todas as paroxítonas deveriam ser acentuadas." }
+              {
+                "id": "a",
+                "label": "a sílaba tônica é a penúltima: der."
+              },
+              {
+                "id": "b",
+                "label": "a sílaba tônica é a última."
+              },
+              {
+                "id": "c",
+                "label": "tem quatro sílabas."
+              },
+              {
+                "id": "d",
+                "label": "toda palavra sem acento é paroxítona."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "A imensa maioria das palavras em língua portuguesa é paroxítona natural (tônica na penúltima sílaba) e, por isso, a regra só exige acento nas terminações menos comuns.",
-            "dicaCearense": "Toda palavra tem sílaba tônica, mas só algumas levam 'chapéu' ou 'grampo'! Não confunda tônica com acentuada."
+            "explanation": "Ca-der-no: “der” é a penúltima sílaba e é tônica.",
+            "dicaCearense": "Conte as sílabas de trás para frente.",
+            "id": "p5-acen-f1-q2"
           },
           {
-            "id": "p5-acen-f1-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Na oração 'O médico recomendou repouso imediato ao paciente', qual das palavras destacadas é proparoxítona?",
+            "prompt": "[Nível 3 · Aplicação] Qual palavra é proparoxítona?",
             "choices": [
-              { "id": "a", "label": "médico" },
-              { "id": "b", "label": "repouso" },
-              { "id": "c", "label": "imediato" },
-              { "id": "d", "label": "paciente" }
+              {
+                "id": "a",
+                "label": "lâmpada"
+              },
+              {
+                "id": "b",
+                "label": "janela"
+              },
+              {
+                "id": "c",
+                "label": "café"
+              },
+              {
+                "id": "d",
+                "label": "papel"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Em 'médico' (mé-di-co), a sílaba tônica é 'mé', a antepenúltima, fazendo dela proparoxítona. As outras três são paroxítonas.",
-            "dicaCearense": "Conta de trás pra frente: última, penúltima, antepenúltima! Caiu na antepenúltima? É proparoxítona na veia."
+            "explanation": "Lâm-pa-da: a tônica “lâm” é a antepenúltima sílaba.",
+            "dicaCearense": "Proparoxítona tem a sílaba tônica na antepenúltima posição.",
+            "id": "p5-acen-f1-q3"
           },
           {
-            "id": "p5-acen-f1-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das seguintes palavras possuem a mesmíssima classificação quanto à posição da sílaba tônica?",
+            "prompt": "[Nível 4 · Análise] Quais palavras são proparoxítonas?",
             "choices": [
-              { "id": "a", "label": "pássaro" },
-              { "id": "b", "label": "relâmpago" },
-              { "id": "c", "label": "tambor" },
-              { "id": "d", "label": "esplêndido" }
+              {
+                "id": "a",
+                "label": "pássaro"
+              },
+              {
+                "id": "b",
+                "label": "relâmpago"
+              },
+              {
+                "id": "c",
+                "label": "tambor"
+              },
+              {
+                "id": "d",
+                "label": "esplêndido"
+              }
             ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "'Pássaro', 'relâmpago' e 'esplêndido' têm a tônica na antepenúltima sílaba (são proparoxítonas). 'Tambor' é oxítona (última sílaba).",
-            "dicaCearense": "Três delas são proparoxítonas e levam acento garantido. 'Tambor' é oxítona durona e fica de fora!"
+            "correctChoiceIds": [
+              "a",
+              "b",
+              "d"
+            ],
+            "explanation": "Pássaro, relâmpago e esplêndido têm a tônica na antepenúltima sílaba. Tambor é oxítona.",
+            "dicaCearense": "Conte as sílabas a partir do final de cada palavra.",
+            "id": "p5-acen-f1-q4"
           },
           {
-            "id": "p5-acen-f1-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Classifique a palavra 'maracujá' quanto à sua tonicidade (oxítona, paroxítona ou proparoxítona):",
-            "placeholder": "Digite a classificação",
-            "acceptedAnswers": ["oxítona", "oxitona", "oxítona.", "oxitona."],
-            "explanation": "Como a sílaba mais forte é 'já' (a última da palavra), 'maracujá' é classificada como oxítona.",
-            "dicaCearense": "A força tá na pontinha da palavra? É oxítona, com certeza!"
+            "prompt": "[Nível 5 · Domínio] Classifique “maracujá” quanto à posição da sílaba tônica.",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "oxítona",
+              "oxitona"
+            ],
+            "explanation": "Maracujá tem a última sílaba (já) tônica; é oxítona.",
+            "dicaCearense": "Tônica na última sílaba: oxítona.",
+            "id": "p5-acen-f1-q5"
           }
         ]
       }
@@ -380,8 +479,15 @@
       "subtitle": "Oxítonas, paroxítonas e a regra absoluta das proparoxítonas",
       "chapter": "Módulo 02 · Acentuação e tonicidade",
       "icon": "star",
-      "position": { "x": 2, "y": 1 },
-      "unlock": { "requires": ["p5-acen-f1"] },
+      "position": {
+        "x": 0,
+        "y": 1
+      },
+      "unlock": {
+        "requires": [
+          "p5-acen-f1"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -389,7 +495,10 @@
           "Dominando as terminações certas, você nunca mais fica em dúvida diante de uma prova."
         ]
       },
-      "reward": { "itemId": "p5-selo-regras", "label": "Selo das Leis da Acentuação" },
+      "reward": {
+        "itemId": "p5-selo-regras",
+        "label": "Selo das Leis da Acentuação"
+      },
       "lesson": {
         "id": "lesson-p5-acen-f2",
         "title": "Aplicar regras de oxítonas e paroxítonas",
@@ -399,161 +508,124 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-acen-f2-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Qual das palavras abaixo é acentuada pela regra geral que determina que TODAS as palavras de sua classe de tonicidade devem levar acento?",
+            "prompt": "[Nível 1 · Reconhecimento] Qual palavra é proparoxítona e, por isso, recebe acento?",
             "choices": [
-              { "id": "a", "label": "fenômeno" },
-              { "id": "b", "label": "cipó" },
-              { "id": "c", "label": "caráter" },
-              { "id": "d", "label": "armazém" }
+              {
+                "id": "a",
+                "label": "público"
+              },
+              {
+                "id": "b",
+                "label": "cafe"
+              },
+              {
+                "id": "c",
+                "label": "papel"
+              },
+              {
+                "id": "d",
+                "label": "caju"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "'Fenômeno' é proparoxítona. Em português, 100% das palavras proparoxítonas são acentuadas graficamente.",
-            "dicaCearense": "Essa é a regra mais amiga do estudante: é proparoxítona? Taca acento sem pestanejar!"
+            "explanation": "Público é proparoxítona e todas as proparoxítonas são acentuadas.",
+            "dicaCearense": "Proparoxítonas têm tônica na antepenúltima sílaba.",
+            "id": "p5-acen-f2-q1"
           },
           {
-            "id": "p5-acen-f2-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Por que 'café' e 'marajá' são acentuadas, mas 'saci' e 'bambu' não recebem acento gráfico?",
+            "prompt": "[Nível 2 · Compreensão] Por que “café” tem acento e “bambu” não?",
             "choices": [
-              { "id": "a", "label": "As oxítonas terminadas em -A, -E, -O (seguidas ou não de S), -EM e -ENS recebem acento; as terminadas em -I e -U não recebem." },
-              { "id": "b", "label": "Palavras que contêm a letra U nunca recebem acento na língua portuguesa." },
-              { "id": "c", "label": "Porque 'café' e 'marajá' vêm do francês e mantêm a grafia estrangeira." },
-              { "id": "d", "label": "Porque as palavras terminadas em I e U são sempre proparoxítonas." }
+              {
+                "id": "a",
+                "label": "Café é oxítona terminada em E; bambu é oxítona terminada em U e não se enquadra nessa regra."
+              },
+              {
+                "id": "b",
+                "label": "Todas as palavras com duas sílabas levam acento."
+              },
+              {
+                "id": "c",
+                "label": "Bambu deveria ser acentuado, mas o acento foi retirado."
+              },
+              {
+                "id": "d",
+                "label": "Café é paroxítona."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "A regra das oxítonas delimita que apenas as terminadas em A, E, O (com ou sem S), EM e ENS recebem acento gráfico. Por isso bambu e saci não levam acento.",
-            "dicaCearense": "Grava o grupo vencedor das oxítonas: A, E, O, EM, ENS! Se terminar em I ou U solto, nada de acento."
+            "explanation": "Oxítonas terminadas em A, E, O, EM e ENS recebem acento; bambu termina em U.",
+            "dicaCearense": "Veja a sílaba tônica e a letra final.",
+            "id": "p5-acen-f2-q2"
           },
           {
-            "id": "p5-acen-f2-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Em qual alternativa a palavra paroxítona foi acentuada pelo MESMO motivo da palavra 'túnel'?",
+            "prompt": "[Nível 3 · Aplicação] Qual par de paroxítonas recebe acento pela mesma regra de “túnel” (terminação L)?",
             "choices": [
-              { "id": "a", "label": "fácil (paroxítona terminada em -L)" },
-              { "id": "b", "label": "repórter (paroxítona terminada em -R)" },
-              { "id": "c", "label": "órfão (paroxítona terminada em -ÃO)" },
-              { "id": "d", "label": "álbum (paroxítona terminada em -UM)" }
+              {
+                "id": "a",
+                "label": "fácil / lápis"
+              },
+              {
+                "id": "b",
+                "label": "túnel / móvel"
+              },
+              {
+                "id": "c",
+                "label": "café / cipó"
+              },
+              {
+                "id": "d",
+                "label": "médico / lâmpada"
+              }
             ],
-            "correctChoiceId": "a",
-            "explanation": "Tanto 'túnel' quanto 'fácil' são paroxítonas terminadas na consoante 'L', compartilhando a mesmíssima justificativa normativa.",
-            "dicaCearense": "Olha pro finalzinho das duas: ambas são paroxítonas e terminam em L. Irmãs de regra!"
+            "correctChoiceId": "b",
+            "explanation": "Túnel e móvel são paroxítonas terminadas em L e recebem acento.",
+            "dicaCearense": "Observe a terminação da palavra e a posição da sílaba tônica.",
+            "id": "p5-acen-f2-q3"
           },
           {
-            "id": "p5-acen-f2-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Analise as palavras abaixo e selecione as que DEVEM receber acento gráfico obrigatoriamente:",
+            "prompt": "[Nível 4 · Análise] Selecione as palavras que precisam de acento gráfico.",
             "choices": [
-              { "id": "a", "label": "lampada (proparoxítona)" },
-              { "id": "b", "label": "tambem (oxítona terminada em -em)" },
-              { "id": "c", "label": "jovem (paroxítona terminada em -em)" },
-              { "id": "d", "label": "açucar (paroxítona terminada em -r)" }
+              {
+                "id": "a",
+                "label": "lapis"
+              },
+              {
+                "id": "b",
+                "label": "tambem"
+              },
+              {
+                "id": "c",
+                "label": "pessego"
+              },
+              {
+                "id": "d",
+                "label": "caderno"
+              }
             ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "'Lâmpada' (proparoxítona), 'também' (oxítona em -em) e 'açúcar' (paroxítona em -r) devem ser acentuadas. Já 'jovem' é paroxítona terminada em -em, e paroxítonas em -em não recebem acento.",
-            "dicaCearense": "Cuidado com o 'jovem': oxítona terminada em -EM leva acento (alguém, parabéns), mas paroxítona em -EM não leva acento nenhum!"
+            "correctChoiceIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "explanation": "Lápis (paroxítona terminada em IS), também (oxítona terminada em EM) e pêssego (proparoxítona) são acentuadas.",
+            "dicaCearense": "Relembre regras de paroxítonas, oxítonas e proparoxítonas.",
+            "id": "p5-acen-f2-q4"
           },
           {
-            "id": "p5-acen-f2-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Escreva a palavra 'relogio' aplicando a acentuação correta devida por se tratar de uma paroxítona terminada em ditongo crescente:",
-            "placeholder": "Digite com acento",
-            "acceptedAnswers": ["relógio", "relógio.", "Relógio"],
-            "explanation": "Paroxítonas terminadas em ditongo oral (crescente ou decrescente), como em 're-ló-gio', recebem acento na penúltima sílaba.",
-            "dicaCearense": "Terminou em ditongo e é paroxítona? Grampinho no 'ló' e corre pro abraço!"
-          }
-        ]
-      }
-    },
-    {
-      "id": "p5-acen-f3",
-      "title": "Fase 3 · Acento distintivo e sentido contextual",
-      "subtitle": "Pares mínimos e efeitos de sentido na leitura",
-      "chapter": "Módulo 02 · Acentuação e tonicidade",
-      "icon": "chest",
-      "position": { "x": 1, "y": 2 },
-      "unlock": { "requires": ["p5-acen-f2"] },
-      "npc": {
-        "speaker": "Professora Thaís",
-        "lines": [
-          "Um acento não muda só a pronúncia: muda o sentido inteiro da história!",
-          "Você vai ver como 'sabia', 'sábia' e 'sabiá', 'pôde' e 'pode' viram palavras diferentes no texto."
-        ]
-      },
-      "reward": { "itemId": "p5-bau-acentuacao", "label": "Baú da Acentuação Avançada" },
-      "lesson": {
-        "id": "lesson-p5-acen-f3",
-        "title": "Acentuação distintiva e precisão semântica",
-        "intro": "Diferencie classes gramaticais e significados através da acentuação gráfica correta em contextos reais.",
-        "xpReward": 60,
-        "coinReward": 16,
-        "requiredCorrectRatio": 0.8,
-        "questions": [
-          {
-            "id": "p5-acen-f3-q1",
-            "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Identifique o trio em que as três palavras possuem significados e classes distintas apenas pela alteração do acento e tonicidade:",
-            "choices": [
-              { "id": "a", "label": "sabia (verbo) · sábia (adjetivo) · sabiá (ave)" },
-              { "id": "b", "label": "casa · casarão · casinha" },
-              { "id": "c", "label": "menino · garoto · piá" },
-              { "id": "d", "label": "pato · pata · patinhos" }
+            "prompt": "[Nível 5 · Domínio] Escreva “relogio” com a acentuação correta.",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "relógio",
+              "relogio."
             ],
-            "correctChoiceId": "a",
-            "explanation": "'Sabia' (verbo saber), 'sábia' (paroxítona que indica inteligência) e 'sabiá' (oxítona que designa a ave) mudam completamente pela tonicidade e acentuação.",
-            "dicaCearense": "É o trio clássico! Quem sabia que a sábia conhecia o canto do sabiá?"
-          },
-          {
-            "id": "p5-acen-f3-q2",
-            "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Qual é a diferença gramatical expressa pelo acento na frase: 'Ele não pôde comparecer ontem, mas hoje ele pode'?",
-            "choices": [
-              { "id": "a", "label": "'Pôde' com circunflexo indica passado (pretérito perfeito); 'pode' sem acento indica tempo presente." },
-              { "id": "b", "label": "'Pôde' é um substantivo concreto e 'pode' é um verbo auxiliar." },
-              { "id": "c", "label": "O acento circunflexo é usado para indicar que a frase é negativa." },
-              { "id": "d", "label": "Não há diferença gramatical, sendo apenas uma preferência estilística do escritor." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "Trata-se de acento diferencial obrigatório: 'pôde' (com som fechado de Ô) marca o pretérito; 'pode' (com som aberto de Ó) marca o presente.",
-            "dicaCearense": "Ontem ele 'pôde' (fechadinho, já passou). Hoje ele 'pode' (aberto pro presente)!"
-          },
-          {
-            "id": "p5-acen-f3-q3",
-            "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Escolha a alternativa que preenche com coerência o enunciado: 'O homem ___ diante do ___ para anunciar o resultado.'",
-            "choices": [
-              { "id": "a", "label": "parou / público" },
-              { "id": "b", "label": "publicou / publico" },
-              { "id": "c", "label": "publico / público" },
-              { "id": "d", "label": "parou / publico" }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "'Público' (com acento) é substantivo que indica a plateia/audiência; 'publico' (sem acento) seria a forma verbal 'eu publico'.",
-            "dicaCearense": "Falar para a plateia é falar para o 'público', com acento agudo no U!"
-          },
-          {
-            "id": "p5-acen-f3-q4",
-            "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Leia as sentenças e selecione as que apresentam acentuação rigorosamente ADEQUADA ao contexto:",
-            "choices": [
-              { "id": "a", "label": "A enfermeira cuidou do ferimento com muito zelo e técnica." },
-              { "id": "b", "label": "O guarda de trânsito pediu que o motorista não transite por aquela via." },
-              { "id": "c", "label": "Eles tem muitos livros guardados no sotão de casa." },
-              { "id": "d", "label": "A história contada pelo avô emocionou a plateia." }
-            ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "A sentença C errou duplamente: o plural de 'ter' leva acento circunflexo ('Eles têm') e 'sótão' exige acento no ó por ser paroxítona terminada em -ão.",
-            "dicaCearense": "Ele tem (singular, sem acento); eles têm (plural, com circunflexo)! E sótão sem acento ninguém merece."
-          },
-          {
-            "id": "p5-acen-f3-q5",
-            "type": "text",
-            "prompt": "[Nível 5 · Domínio] Complete a oração com a forma correta do verbo TER no plural: 'Os alunos dedicados ___ orgulho de seus trabalhos.'",
-            "placeholder": "Digite a forma verbal",
-            "acceptedAnswers": ["têm", "têm.", "Têm"],
-            "explanation": "No presente do indicativo, a 3ª pessoa do singular é 'ele tem' (sem acento) e a 3ª pessoa do plural é 'eles têm' (com acento circunflexo diferencial).",
-            "dicaCearense": "Se o sujeito tá no plural (os alunos), o verbo 'ter' ganha chapeuzinho circunflexo: 'têm'!"
+            "explanation": "Relógio é paroxítona com ditongo crescente na sílaba final e recebe acento.",
+            "dicaCearense": "A forma correta é relógio.",
+            "id": "p5-acen-f2-q5"
           }
         ]
       }
@@ -564,8 +636,15 @@
       "subtitle": "Identificação e papéis morfológicos",
       "chapter": "Módulo 03 · Morfologia e concordância",
       "icon": "npc",
-      "position": { "x": 0, "y": 0 },
-      "unlock": { "requires": ["p5-acen-f3"] },
+      "position": {
+        "x": 1,
+        "y": 1
+      },
+      "unlock": {
+        "requires": [
+          "p5-acen-f2"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -573,7 +652,10 @@
           "Vamos separar substantivo, artigo, numeral e adjetivo pra montar frases perfeitas."
         ]
       },
-      "reward": { "itemId": "p5-selo-classes", "label": "Selo de Identificação Morfológica" },
+      "reward": {
+        "itemId": "p5-selo-classes",
+        "label": "Selo de Identificação Morfológica"
+      },
       "lesson": {
         "id": "lesson-p5-morf-f1",
         "title": "Substantivo, adjetivo, artigo e numeral",
@@ -583,69 +665,124 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-morf-f1-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Na oração 'Dois velhos pescadores avistaram um enorme cardume na baía', qual palavra atua como substantivo coletivo?",
+            "prompt": "[Nível 1 · Reconhecimento] Na frase “Os alunos visitaram o museu”, qual palavra é substantivo?",
             "choices": [
-              { "id": "a", "label": "cardume" },
-              { "id": "b", "label": "pescadores" },
-              { "id": "c", "label": "dois" },
-              { "id": "d", "label": "enorme" }
+              {
+                "id": "a",
+                "label": "alunos"
+              },
+              {
+                "id": "b",
+                "label": "visitaram"
+              },
+              {
+                "id": "c",
+                "label": "o"
+              },
+              {
+                "id": "d",
+                "label": "na"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "'Cardume' é substantivo coletivo porque, mesmo no singular, designa um conjunto de peixes da mesma espécie.",
-            "dicaCearense": "Coletivo dá nome a um bando de uma vez só! 'Cardume' é a reunião da peixada inteira."
+            "explanation": "“Alunos” nomeia pessoas e é substantivo.",
+            "dicaCearense": "Substantivo nomeia seres, objetos, lugares, sentimentos e ideias.",
+            "id": "p5-morf-f1-q1"
           },
           {
-            "id": "p5-morf-f1-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Qual é a diferença de sentido e função entre o artigo definido e o artigo indefinido nas expressões 'Procuro o médico' e 'Procuro um médico'?",
+            "prompt": "[Nível 2 · Compreensão] Qual diferença entre “a casa” e “uma casa” nesse contexto?",
             "choices": [
-              { "id": "a", "label": "'O médico' indica um profissional específico e conhecido; 'um médico' indica qualquer profissional da área, de modo indeterminado." },
-              { "id": "b", "label": "'O médico' refere-se ao tempo pretérito, e 'um médico' ao tempo futuro." },
-              { "id": "c", "label": "Não há nenhuma diferença, pois ambos têm exatamente o mesmo valor sintático e semântico." },
-              { "id": "d", "label": "'O' indica pluralidade e 'um' indica que o médico é experiente." }
+              {
+                "id": "a",
+                "label": "“A” é artigo definido; “uma” é artigo indefinido e pode apresentar algo não especificado."
+              },
+              {
+                "id": "b",
+                "label": "“A” é verbo e “uma” é adjetivo."
+              },
+              {
+                "id": "c",
+                "label": "Ambos são pronomes pessoais."
+              },
+              {
+                "id": "d",
+                "label": "“Uma” indica sempre plural."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "O artigo definido (o, a, os, as) individualiza e particulariza o ser; o indefinido (um, uma, uns, umas) generaliza de maneira imprecisa.",
-            "dicaCearense": "'O' médico é aquele doutor de confiança que você conhece. 'Um' médico é qualquer um que estiver de plantão!"
+            "explanation": "O artigo definido indica algo determinado; o indefinido introduz algo não determinado.",
+            "dicaCearense": "Observe se o leitor já sabe de qual casa se fala.",
+            "id": "p5-morf-f1-q2"
           },
           {
-            "id": "p5-morf-f1-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Na frase 'O atleta conquistou o terceiro troféu na corrida', o termo 'terceiro' classifica-se como:",
+            "prompt": "[Nível 3 · Aplicação] Na frase “Bia ganhou o segundo prêmio”, “segundo” é…",
             "choices": [
-              { "id": "a", "label": "numeral ordinal (indica ordem e posição numa sucessão)" },
-              { "id": "b", "label": "numeral cardinal (indica quantidade bruta)" },
-              { "id": "c", "label": "adjetivo pátrio (indica origem geográfica)" },
-              { "id": "d", "label": "pronome possessivo (indica posse de um objeto)" }
+              {
+                "id": "a",
+                "label": "numeral ordinal"
+              },
+              {
+                "id": "b",
+                "label": "numeral cardinal"
+              },
+              {
+                "id": "c",
+                "label": "adjetivo"
+              },
+              {
+                "id": "d",
+                "label": "verbo"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "'Terceiro' é um numeral ordinal, pois expressa a posição ou ordem de chegada/classificação em uma sequência.",
-            "dicaCearense": "Primeiro, segundo, terceiro... marcam a fila ou a ordem de chegada: numeral ordinal!"
+            "explanation": "Segundo indica posição em uma sequência, sendo numeral ordinal.",
+            "dicaCearense": "Ordinais indicam ordem ou posição.",
+            "id": "p5-morf-f1-q3"
           },
           {
-            "id": "p5-morf-f1-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Leia a frase: 'Aquelas três jovens cientistas brasileiras descobriram a fórmula.' Selecione as afirmações morfológicas corretas:",
+            "prompt": "[Nível 4 · Análise] Na frase “Aquelas três meninas alegres chegaram”, marque as classificações corretas.",
             "choices": [
-              { "id": "a", "label": "'cientistas' é um substantivo que atua como núcleo do sujeito." },
-              { "id": "b", "label": "'brasileiras' é um adjetivo pátrio que caracteriza as cientistas." },
-              { "id": "c", "label": "'três' é um numeral cardinal que quantifica as jovens." },
-              { "id": "d", "label": "'fórmula' é um verbo conjugado no tempo presente." }
+              {
+                "id": "a",
+                "label": "Aquelas é pronome demonstrativo."
+              },
+              {
+                "id": "b",
+                "label": "Três é numeral cardinal."
+              },
+              {
+                "id": "c",
+                "label": "Alegres é adjetivo."
+              },
+              {
+                "id": "d",
+                "label": "Meninas é verbo."
+              }
             ],
-            "correctChoiceIds": ["a", "b", "c"],
-            "explanation": "A afirmação D é incorreta porque 'fórmula' é um substantivo comum precedido pelo artigo 'a'. As afirmações A, B e C estão corretas.",
-            "dicaCearense": "'Fórmula' dá nome à descoberta, então é substantivo e não verbo de ação!"
+            "correctChoiceIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "explanation": "Aquelas, três e alegres são, respectivamente, pronome demonstrativo, numeral cardinal e adjetivo. Meninas é substantivo.",
+            "dicaCearense": "Identifique o que acompanha ou caracteriza o substantivo.",
+            "id": "p5-morf-f1-q4"
           },
           {
-            "id": "p5-morf-f1-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Na expressão 'O sertanejo valente não teme a seca', qual é a classe gramatical da palavra 'valente'?",
-            "placeholder": "Digite a classe gramatical",
-            "acceptedAnswers": ["adjetivo", "adjetivo.", "Adjetivo"],
-            "explanation": "A palavra 'valente' atribui uma característica/qualidade ao substantivo 'sertanejo', atuando como adjetivo.",
-            "dicaCearense": "Dá qualidade ou característica ao substantivo? Pode carimbar que é adjetivo!"
+            "prompt": "[Nível 5 · Domínio] Na frase “O sertanejo valente enfrentou a chuva”, qual classe gramatical é “valente”?",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "adjetivo",
+              "adjetivo."
+            ],
+            "explanation": "Valente caracteriza o substantivo sertanejo; é adjetivo.",
+            "dicaCearense": "Adjetivo atribui característica ao substantivo.",
+            "id": "p5-morf-f1-q5"
           }
         ]
       }
@@ -656,8 +793,15 @@
       "subtitle": "Ajustar gênero e número entre as palavras",
       "chapter": "Módulo 03 · Morfologia e concordância",
       "icon": "star",
-      "position": { "x": 2, "y": 1 },
-      "unlock": { "requires": ["p5-morf-f1"] },
+      "position": {
+        "x": 2,
+        "y": 1
+      },
+      "unlock": {
+        "requires": [
+          "p5-morf-f1"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -665,7 +809,10 @@
           "Vamos afinar esse ouvido pra perceber qualquer desacordo em 'lápis e caneta novos' e 'professoras e alunos entusiasmados'."
         ]
       },
-      "reward": { "itemId": "p5-selo-concordancia", "label": "Selo da Concordância Impecável" },
+      "reward": {
+        "itemId": "p5-selo-concordancia",
+        "label": "Selo da Concordância Impecável"
+      },
       "lesson": {
         "id": "lesson-p5-morf-f2",
         "title": "Concordância nominal em frases complexas",
@@ -675,161 +822,124 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-morf-f2-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Qual das palavras abaixo é um adjetivo UNIFORME, ou seja, que possui uma única forma tanto para o masculino quanto para o feminino?",
+            "prompt": "[Nível 1 · Reconhecimento] Qual palavra pode caracterizar tanto uma pessoa do sexo masculino quanto feminino, sem mudar a forma?",
             "choices": [
-              { "id": "a", "label": "veloz (o carro veloz / a moto veloz)" },
-              { "id": "b", "label": "bonito (o vaso bonito / a flor bonita)" },
-              { "id": "c", "label": "alto (o muro alto / a torre alta)" },
-              { "id": "d", "label": "simpático (o vizinho simpático / a vizinha simpática)" }
+              {
+                "id": "a",
+                "label": "inteligente"
+              },
+              {
+                "id": "b",
+                "label": "bonito"
+              },
+              {
+                "id": "c",
+                "label": "alto"
+              },
+              {
+                "id": "d",
+                "label": "cansado"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Adjetivos uniformes mantêm a mesma terminação para ambos os gêneros gramaticais (menino veloz / menina veloz). Os biformes variam (bonito/bonita).",
-            "dicaCearense": "O adjetivo uniforme não muda a roupagem: serve pro macho e pra fêmea sem mexer numa vírgula!"
+            "explanation": "Inteligente é adjetivo uniforme: “aluno inteligente” e “aluna inteligente”.",
+            "dicaCearense": "Adjetivo uniforme mantém a mesma forma para os dois gêneros.",
+            "id": "p5-morf-f2-q1"
           },
           {
-            "id": "p5-morf-f2-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Em 'A garota comprou lápis e caneta ___', qual adjetivo preenche adequadamente a oração concordando com ambos os substantivos?",
+            "prompt": "[Nível 2 · Compreensão] Complete: “A blusa e a saia ___ estavam no armário.”",
             "choices": [
-              { "id": "a", "label": "novos (concordando no plural masculino com ambos os substantivos de gêneros diferentes)" },
-              { "id": "b", "label": "nova (concordando apenas com lápis no masculino singular)" },
-              { "id": "c", "label": "novas (ignorando o gênero do substantivo masculino lápis)" },
-              { "id": "d", "label": "novo (deixando ambos no singular arbitrariamente)" }
+              {
+                "id": "a",
+                "label": "limpas"
+              },
+              {
+                "id": "b",
+                "label": "limpo"
+              },
+              {
+                "id": "c",
+                "label": "limpa"
+              },
+              {
+                "id": "d",
+                "label": "limpos"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Quando um adjetivo posposto qualifica substantivos de gêneros diferentes (o lápis - masc. / a caneta - fem.), ele vai para o plural no gênero masculino (novos), ou concorda com o mais próximo (nova). Entre as opções dadas, 'novos' é a forma canônica correta.",
-            "dicaCearense": "Misturou masculino e feminino no plural geral? O adjetivo vai pro masculino plural: 'lápis e caneta novos'!"
+            "explanation": "O adjetivo concorda no feminino plural com blusa e saia: limpas.",
+            "dicaCearense": "Os dois substantivos são femininos; estão no plural.",
+            "id": "p5-morf-f2-q2"
           },
           {
-            "id": "p5-morf-f2-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Complete a frase com a concordância adequada: 'As professoras e os alunos ficaram ___ com o resultado da gincana.'",
+            "prompt": "[Nível 3 · Aplicação] Complete: “A turma e a professora ficaram ___ com a apresentação.”",
             "choices": [
-              { "id": "a", "label": "entusiasmados" },
-              { "id": "b", "label": "entusiasmadas" },
-              { "id": "c", "label": "entusiasmado" },
-              { "id": "d", "label": "entusiasta" }
+              {
+                "id": "a",
+                "label": "animadas"
+              },
+              {
+                "id": "b",
+                "label": "animado"
+              },
+              {
+                "id": "c",
+                "label": "animada"
+              },
+              {
+                "id": "d",
+                "label": "animados"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Havendo sujeitos de gêneros distintos no plural (professoras + alunos), o adjetivo predicativo concorda no masculino plural: 'entusiasmados'.",
-            "dicaCearense": "Com sujeitos combinados no plural, o adjetivo predica todo mundo no masculino plural: ficaram 'entusiasmados'."
+            "explanation": "O adjetivo pode concordar com o conjunto no feminino plural, pois turma é feminino e professora também.",
+            "dicaCearense": "Observe os substantivos ligados ao adjetivo.",
+            "id": "p5-morf-f2-q3"
           },
           {
-            "id": "p5-morf-f2-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das seguintes orações apresentam concordância nominal inteiramente CORRETA?",
+            "prompt": "[Nível 4 · Análise] Quais frases apresentam concordância nominal correta?",
             "choices": [
-              { "id": "a", "label": "As antigas tradições sertanejas foram preservadas pela comunidade." },
-              { "id": "b", "label": "Os livros e os cadernos novos foram organizados na estante." },
-              { "id": "c", "label": "As crianças comeram bastante frutas maduro durante o recreio." },
-              { "id": "d", "label": "A água fresca e o suco gelado estavam saborosos." }
+              {
+                "id": "a",
+                "label": "As crianças felizes brincavam."
+              },
+              {
+                "id": "b",
+                "label": "O caderno e a mochila novos foram guardados."
+              },
+              {
+                "id": "c",
+                "label": "As menina estudiosas chegaram."
+              },
+              {
+                "id": "d",
+                "label": "Compramos duas maçãs maduras."
+              }
             ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "A oração C apresenta grave descompasso: 'frutas maduro' deveria ser 'frutas maduras', e 'bastante' deveria flexionar em 'bastantes frutas' (muitas frutas). As outras orações estão corretíssimas.",
-            "dicaCearense": "'Frutas maduro' doeu no ouvido, né não? Frutas pede maduras! Fica esperto na alternativa C."
+            "correctChoiceIds": [
+              "a",
+              "b",
+              "d"
+            ],
+            "explanation": "A, B e D estão corretas; em C, “menina” deveria estar no plural.",
+            "dicaCearense": "Confira artigo, substantivo, numeral e adjetivo.",
+            "id": "p5-morf-f2-q4"
           },
           {
-            "id": "p5-morf-f2-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Reescreva o adjetivo entre parênteses concordando com os termos: 'A cientista realizou pesquisas e experimentos ___ (fantástico).' ",
-            "placeholder": "Digite a forma do adjetivo",
-            "acceptedAnswers": ["fantásticos", "fantásticos.", "Fantásticos"],
-            "explanation": "Como qualifica 'pesquisas' (feminino) e 'experimentos' (masculino), o adjetivo pluraliza-se no masculino: 'fantásticos'.",
-            "dicaCearense": "Pesquisas (elas) + experimentos (eles) = fantásticos! Escreve no capricho."
-          }
-        ]
-      }
-    },
-    {
-      "id": "p5-morf-f3",
-      "title": "Fase 3 · Pronomes e coesão anafórica",
-      "subtitle": "Evitar repetições e costurar o texto",
-      "chapter": "Módulo 03 · Morfologia e concordância",
-      "icon": "chest",
-      "position": { "x": 1, "y": 2 },
-      "unlock": { "requires": ["p5-morf-f2"] },
-      "npc": {
-        "speaker": "Professora Thaís",
-        "lines": [
-          "Texto bom é texto que flui sem ficar repetindo a mesma palavra toda hora.",
-          "Os pronomes 'ela', 'este', 'aquele' e 'nossa' são nossos aliados para costurar uma frase na outra com elegância."
-        ]
-      },
-      "reward": { "itemId": "p5-bau-morfologia", "label": "Baú da Coesão Textual" },
-      "lesson": {
-        "id": "lesson-p5-morf-f3",
-        "title": "Pronomes pessoais, possessivos e demonstrativos",
-        "intro": "Use pronomes para substituir termos, indicar relações de posse e situar elementos no tempo e no espaço do texto.",
-        "xpReward": 60,
-        "coinReward": 16,
-        "requiredCorrectRatio": 0.8,
-        "questions": [
-          {
-            "id": "p5-morf-f3-q1",
-            "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Leia: 'Marina regou a pequena horta. Ela sabia que os vegetais precisavam de água.' O pronome 'Ela' foi utilizado para retomar qual termo?",
-            "choices": [
-              { "id": "a", "label": "Marina" },
-              { "id": "b", "label": "horta" },
-              { "id": "c", "label": "vegetais" },
-              { "id": "d", "label": "água" }
+            "prompt": "[Nível 5 · Domínio] Complete com o adjetivo “cuidadoso” concordando: “A pesquisadora e o auxiliar foram ___ durante o experimento.”",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "cuidadosos",
+              "cuidadoso"
             ],
-            "correctChoiceId": "a",
-            "explanation": "O pronome pessoal do caso reto 'Ela' substitui e retoma o substantivo próprio 'Marina', evitando sua repetição desnecessária.",
-            "dicaCearense": "'Ela' tá apontando o dedo pra trás, chamando Marina de volta sem precisar repetir o nome dela."
-          },
-          {
-            "id": "p5-morf-f3-q2",
-            "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Em 'Não comprei este casaco aqui na loja; encomendei aquele que vimos semana passada', qual é a diferença entre os pronomes demonstrativos 'este' e 'aquele'?",
-            "choices": [
-              { "id": "a", "label": "'Este' indica o objeto próximo da pessoa que fala; 'aquele' indica o objeto distante tanto de quem fala quanto de quem ouve." },
-              { "id": "b", "label": "'Este' é usado apenas para seres vivos, enquanto 'aquele' serve unicamente para roupas e objetos inanimados." },
-              { "id": "c", "label": "'Este' indica um tempo que ainda não aconteceu, e 'aquele' marca o presente imediato." },
-              { "id": "d", "label": "Trata-se de uma diferença puramente rítmica, sem nenhum critério espacial ou temporal." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "Os pronomes demonstrativos situam seres no espaço: 'este' (perto do emissor), 'esse' (perto do interlocutor) e 'aquele' (afastado de ambos).",
-            "dicaCearense": "'Este' aqui tá na minha mão; 'aquele' lá tá longe de nós dois!"
-          },
-          {
-            "id": "p5-morf-f3-q3",
-            "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Qual pronome oblíquo substitui adequadamente o termo 'a correspondência' na frase: 'O carteiro entregou a correspondência ao destinatário'?",
-            "choices": [
-              { "id": "a", "label": "O carteiro entregou-a ao destinatário." },
-              { "id": "b", "label": "O carteiro entregou-lhe a correspondência." },
-              { "id": "c", "label": "O carteiro entregou-o ao destinatário." },
-              { "id": "d", "label": "O carteiro entregou ela ao destinatário." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "'A correspondência' é objeto direto feminino singular. Na norma padrão, é substituído pelo pronome oblíquo 'a' ('entregou-a'). A forma 'entregou ela' é coloquial e desvia da norma culta.",
-            "dicaCearense": "Substituir objeto direto feminino pede pronome 'a': 'entregou-a com elegância'."
-          },
-          {
-            "id": "p5-morf-f3-q4",
-            "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Leia o trecho: 'Os garotos guardaram suas mochilas e seguiram para a quadra. Lá, eles encontraram os adversários.' Analise as afirmações verdadeiras:",
-            "choices": [
-              { "id": "a", "label": "'suas' é um pronome possessivo que indica a posse das mochilas pelos garotos." },
-              { "id": "b", "label": "'eles' é um pronome pessoal do caso reto que atua como sujeito do segundo período." },
-              { "id": "c", "label": "'Lá' é um pronome adjetivo demonstrativo de valor nominal." },
-              { "id": "d", "label": "O uso de 'eles' garante a coesão do texto sem repetir 'os garotos'." }
-            ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "A afirmativa C é incorreta porque 'Lá' é um advérbio de lugar, e não pronome demonstrativo. As afirmativas A, B e D estão certas.",
-            "dicaCearense": "Cuidado com o 'Lá': ele indica lugar, logo é advérbio de lugar e não pronome!"
-          },
-          {
-            "id": "p5-morf-f3-q5",
-            "type": "text",
-            "prompt": "[Nível 5 · Domínio] Complete a frase com o pronome possessivo feminino que concorda com 'nós': 'Nós organizamos ___ sala de aula com muita dedicação.'",
-            "placeholder": "Digite o pronome possessivo",
-            "acceptedAnswers": ["nossa", "a nossa", "nossa.", "Nossa"],
-            "explanation": "O pronome possessivo de primeira pessoa do plural feminino singular é 'nossa' (referente a 'nós' e concordando com 'sala').",
-            "dicaCearense": "Se fomos nós que arrumamos, a sala é 'nossa'! Coloca aí bem bonito."
+            "explanation": "Cuidadosos concorda no masculino plural com substantivos de gêneros diferentes.",
+            "dicaCearense": "Quando o adjetivo se refere a nomes de gêneros diferentes, o masculino plural é uma forma usual de concordância.",
+            "id": "p5-morf-f2-q5"
           }
         ]
       }
@@ -840,8 +950,15 @@
       "subtitle": "Presente, pretéritos e futuro do presente",
       "chapter": "Módulo 04 · Verbos e tempos",
       "icon": "npc",
-      "position": { "x": 0, "y": 0 },
-      "unlock": { "requires": ["p5-morf-f3"] },
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "unlock": {
+        "requires": [
+          "p5-morf-f2"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -849,7 +966,10 @@
           "Vamos entender a diferença entre pretérito perfeito, imperfeito e futuro do presente."
         ]
       },
-      "reward": { "itemId": "p5-selo-tempos", "label": "Selo de Domínio dos Tempos Verbais" },
+      "reward": {
+        "itemId": "p5-selo-tempos",
+        "label": "Selo de Domínio dos Tempos Verbais"
+      },
       "lesson": {
         "id": "lesson-p5-verb-f1",
         "title": "Pretérito perfeito, imperfeito e futuro",
@@ -859,253 +979,123 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-verb-f1-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Em qual das frases o verbo expressa uma ação totalmente CONCLUÍDA em um momento específico do passado (pretérito perfeito)?",
+            "prompt": "[Nível 1 · Reconhecimento] Em qual frase o verbo indica uma ação concluída no passado?",
             "choices": [
-              { "id": "a", "label": "Ontem o time venceu a partida final." },
-              { "id": "b", "label": "Antigamente nós jogávamos bola na rua todas as tardes." },
-              { "id": "c", "label": "Amanhã os alunos apresentarão a maquete." },
-              { "id": "d", "label": "Neste momento a torcida canta entusiasmada." }
+              {
+                "id": "a",
+                "label": "Ontem, Joana visitou a avó."
+              },
+              {
+                "id": "b",
+                "label": "Joana visita a avó todos os domingos."
+              },
+              {
+                "id": "c",
+                "label": "Joana visitará a avó amanhã."
+              },
+              {
+                "id": "d",
+                "label": "Joana está visitando a avó."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "'Venceu' indica ação pontual, finalizada e acabada no passado (pretérito perfeito). 'Jogávamos' é imperfeito (hábito/duração).",
-            "dicaCearense": "Pretérito perfeito é aquilo que começou e terminou redondinho: pá, venceu e pronto!"
+            "explanation": "Visitou indica ação concluída no pretérito perfeito.",
+            "dicaCearense": "Procure o marcador de tempo “ontem”.",
+            "id": "p5-verb-f1-q1"
           },
           {
-            "id": "p5-verb-f1-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Qual é a diferença de sentido entre 'Lucas leu o livro' e 'Lucas lia o livro quando o telefone tocou'?",
+            "prompt": "[Nível 2 · Compreensão] Compare: “Eu brincava no quintal” e “Eu brinquei no quintal”. O que muda?",
             "choices": [
-              { "id": "a", "label": "'Leu' expressa uma ação acabada; 'lia' expressa uma ação contínua em andamento que foi interrompida no passado." },
-              { "id": "b", "label": "'Leu' está no futuro e 'lia' expressa um desejo incerto." },
-              { "id": "c", "label": "Ambas significam rigorosamente a mesma coisa, tratando-se de simples sinônimos." },
-              { "id": "d", "label": "'Lia' indica que a ação de leitura nunca aconteceu na realidade." }
+              {
+                "id": "a",
+                "label": "Brincava apresenta ação habitual ou em andamento no passado; brinquei indica ação concluída."
+              },
+              {
+                "id": "b",
+                "label": "As duas frases indicam futuro."
+              },
+              {
+                "id": "c",
+                "label": "Brincava é futuro e brinquei é presente."
+              },
+              {
+                "id": "d",
+                "label": "Não existe diferença de sentido."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "O pretérito perfeito ('leu') fecha o processo; o pretérito imperfeito ('lia') descreve o desenrolar de uma ação contínua ou duradoura no passado.",
-            "dicaCearense": "'Leu' é ponto final; 'lia' é filme passando na tela até algo acontecer no meio."
+            "explanation": "Pretérito imperfeito pode indicar hábito ou continuidade; pretérito perfeito indica ação concluída.",
+            "dicaCearense": "Observe se a ação é apresentada como habitual ou encerrada.",
+            "id": "p5-verb-f1-q2"
           },
           {
-            "id": "p5-verb-f1-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Complete a frase com a forma verbal do futuro do presente: 'No próximo sábado, a comunidade ___ uma grande feira de artesanato.'",
+            "prompt": "[Nível 3 · Aplicação] Complete: “No próximo sábado, nós ___ uma feira de livros.”",
             "choices": [
-              { "id": "a", "label": "organizará" },
-              { "id": "b", "label": "organizou" },
-              { "id": "c", "label": "organizava" },
-              { "id": "d", "label": "organize" }
+              {
+                "id": "a",
+                "label": "organizaremos"
+              },
+              {
+                "id": "b",
+                "label": "organizamos ontem"
+              },
+              {
+                "id": "c",
+                "label": "organizávamos"
+              },
+              {
+                "id": "d",
+                "label": "organizar"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "'No próximo sábado' exige o futuro do presente do indicativo: 'organizará' (ação certa que ocorrerá em momento posterior).",
-            "dicaCearense": "É coisa que ainda vai acontecer com certeza no sábado? 'Organizará' no futuro!"
+            "explanation": "Organizaremos é futuro do presente do indicativo.",
+            "dicaCearense": "O marcador “no próximo sábado” indica futuro.",
+            "id": "p5-verb-f1-q3"
           },
           {
-            "id": "p5-verb-f1-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das seguintes orações trazem verbos flexionados no PRETÉRITO IMPERFEITO do indicativo?",
+            "prompt": "[Nível 4 · Análise] Em quais frases os verbos estão no pretérito imperfeito?",
             "choices": [
-              { "id": "a", "label": "Meu avô contava histórias fascinantes à beira da fogueira." },
-              { "id": "b", "label": "As crianças corriam pelo pátio enquanto chovia lá fora." },
-              { "id": "c", "label": "O menino quebrou o lápis novo de propósito." },
-              { "id": "d", "label": "Nós sempre dividíamos o lanche com os colegas." }
+              {
+                "id": "a",
+                "label": "Quando criança, eu corria na praça."
+              },
+              {
+                "id": "b",
+                "label": "Eles estudavam à noite."
+              },
+              {
+                "id": "c",
+                "label": "Amanhã, viajaremos."
+              },
+              {
+                "id": "d",
+                "label": "Ela terminou a tarefa."
+              }
             ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "'Contava', 'corriam', 'chovia' e 'dividíamos' são pretéritos imperfeitos (costume, continuidade no passado com desinências -va e -ia). 'Quebrou' é pretérito perfeito.",
-            "dicaCearense": "A terminação -ava ou -ia de costume passado entrega o pretérito imperfeito na hora!"
+            "correctChoiceIds": [
+              "a",
+              "b"
+            ],
+            "explanation": "Corria e estudavam indicam ações habituais ou em curso no passado.",
+            "dicaCearense": "Formas como -ava e -ia frequentemente indicam pretérito imperfeito.",
+            "id": "p5-verb-f1-q4"
           },
           {
-            "id": "p5-verb-f1-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Escreva o verbo 'escrever' conjugado na 1ª pessoa do singular (Eu) no pretérito perfeito do indicativo (ação concluída ontem):",
-            "placeholder": "Digite a forma verbal",
-            "acceptedAnswers": ["escrevi", "escrevi.", "Escrevi"],
-            "explanation": "No pretérito perfeito do indicativo para o pronome 'eu', o verbo escrever flexiona-se como 'eu escrevi'.",
-            "dicaCearense": "Ontem eu sentei e... 'escrevi'! Bota o verbo no passado fechado."
-          }
-        ]
-      }
-    },
-    {
-      "id": "p5-verb-f2",
-      "title": "Fase 2 · Articulação temporal na narrativa",
-      "subtitle": "Concordância temporal entre marcadores e verbos",
-      "chapter": "Módulo 04 · Verbos e tempos",
-      "icon": "star",
-      "position": { "x": 2, "y": 1 },
-      "unlock": { "requires": ["p5-verb-f1"] },
-      "npc": {
-        "speaker": "Professora Thaís",
-        "lines": [
-          "Quando a gente conta uma história, os verbos precisam marchar no mesmo compasso do tempo.",
-          "Marcador de tempo e verbo andam de braços dados para o leitor não ficar perdido na narrativa."
-        ]
-      },
-      "reward": { "itemId": "p5-selo-pistas", "label": "Selo de Coerência Temporal" },
-      "lesson": {
-        "id": "lesson-p5-verb-f2",
-        "title": "Advérbios de tempo e coerência verbal",
-        "intro": "Perceba como expressões temporais (ontem, amiúde, outrora, futuramente) exigem flexões verbais específicas.",
-        "xpReward": 55,
-        "coinReward": 14,
-        "requiredCorrectRatio": 0.8,
-        "questions": [
-          {
-            "id": "p5-verb-f2-q1",
-            "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Na frase 'Frequentemente os pássaros construíam seus ninhos naquele galho', qual expressão atua como marcador temporal de repetição?",
-            "choices": [
-              { "id": "a", "label": "Frequentemente" },
-              { "id": "b", "label": "construíam" },
-              { "id": "c", "label": "naquele galho" },
-              { "id": "d", "label": "seus ninhos" }
+            "prompt": "[Nível 5 · Domínio] Escreva o verbo “escrever” na primeira pessoa do singular do pretérito perfeito: “Eu ___”.",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "escrevi",
+              "escrevi."
             ],
-            "correctChoiceId": "a",
-            "explanation": "'Frequentemente' é um advérbio de tempo que expressa frequência habitual, casando harmonicamente com o pretérito imperfeito 'construíam'.",
-            "dicaCearense": "Mostra a frequência com que o fato acontecia: 'frequentemente' é o marcador de tempo!"
-          },
-          {
-            "id": "p5-verb-f2-q2",
-            "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Em uma narrativa de mistério, o autor escreveu: 'A noite estava fria e o vento uivava lá fora. De repente, uma porta bateu com estrondo.' Qual é a função da transição do imperfeito para o perfeito?",
-            "choices": [
-              { "id": "a", "label": "O imperfeito ('estava/uivava') cria o cenário de fundo contínuo, e o perfeito ('bateu') introduz a ação pontual que rompe o equilíbrio." },
-              { "id": "b", "label": "O autor cometeu um erro de concordância verbal ao misturar tempos." },
-              { "id": "c", "label": "Ambos os tempos indicam que a porta demorou várias horas para fechar." },
-              { "id": "d", "label": "O tempo pretérito perfeito serve para demonstrar que o vento era mais forte que a porta." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "Na tessitura narrativa clássica, o imperfeito constrói a atmosfera e ambientação (cenário duradouro), enquanto o perfeito marca o evento súbito que desencadeia a trama.",
-            "dicaCearense": "O cenário tava lá calminho no imperfeito, aí... PÁ! O perfeito bateu a porta e assustou todo mundo!"
-          },
-          {
-            "id": "p5-verb-f2-q3",
-            "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Complete a frase mantendo a coerência temporal: 'Na próxima década, os pesquisadores ___ novas tecnologias limpas para despoluir as lagoas.'",
-            "choices": [
-              { "id": "a", "label": "desenvolverão" },
-              { "id": "b", "label": "desenvolveram" },
-              { "id": "c", "label": "desenvolviam" },
-              { "id": "d", "label": "desenvolvem" }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "'Na próxima década' situa a ação num futuro distante, exigindo a terminação -ão de futuro do indicativo ('desenvolverão'). A terminação -am indicaria passado ('desenvolveram').",
-            "dicaCearense": "Atenção máxima no 5º ano: futuro é com -ÃO (desenvolverão); passado é com -AM (desenvolveram)!"
-          },
-          {
-            "id": "p5-verb-f2-q4",
-            "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das seguintes orações apresentam INCOERÊNCIA temporal entre o advérbio e a forma verbal empregada?",
-            "choices": [
-              { "id": "a", "label": "Amanhã pela manhã nós fomos ao zoológico municipal." },
-              { "id": "b", "label": "Ano passado, eles terminarão todo o ensino fundamental." },
-              { "id": "c", "label": "Hoje cedo, o carteiro entregou a correspondência pontualmente." },
-              { "id": "d", "label": "Em breve, novas árvores florescerão no jardim da escola." }
-            ],
-            "correctChoiceIds": ["a", "b"],
-            "explanation": "A oração A junta 'amanhã' (futuro) com 'fomos' (passado). A oração B junta 'ano passado' (passado) com 'terminarão' (futuro). Ambas estão incoerentes.",
-            "dicaCearense": "Misturar 'amanhã' com 'fomos' dá um nó na cabeça de qualquer um! Essas duas tão tortas."
-          },
-          {
-            "id": "p5-verb-f2-q5",
-            "type": "text",
-            "prompt": "[Nível 5 · Domínio] Reescreva o verbo 'chegar' na forma correta do pretérito perfeito para completar: 'Ontem à noite, eles ___ (chegar) muito cansados da viagem.'",
-            "placeholder": "Digite o verbo no passado",
-            "acceptedAnswers": ["chegaram", "chegaram.", "Chegaram"],
-            "explanation": "Com o sujeito 'eles' no pretérito perfeito, a terminação é -am: 'chegaram'.",
-            "dicaCearense": "Se foi ontem (passado), termina com -AM: 'eles chegaram'!"
-          }
-        ]
-      }
-    },
-    {
-      "id": "p5-verb-f3",
-      "title": "Fase 3 · Verbos de elocução e discursos",
-      "subtitle": "Dar vida, tom e intenção à voz das personagens",
-      "chapter": "Módulo 04 · Verbos e tempos",
-      "icon": "chest",
-      "position": { "x": 1, "y": 2 },
-      "unlock": { "requires": ["p5-verb-f2"] },
-      "npc": {
-        "speaker": "Professora Thaís",
-        "lines": [
-          "Em um bom texto, ninguém apenas 'diz' ou 'fala': os personagens murmuram, exclamam, contestam e confessam!",
-          "Os verbos de elocução mostram a alma da personagem sem precisar de explicação comprida."
-        ]
-      },
-      "reward": { "itemId": "p5-bau-verbos", "label": "Baú da Expressividade Verbal" },
-      "lesson": {
-        "id": "lesson-p5-verb-f3",
-        "title": "Verbos dicendi e expressividade narrativa",
-        "intro": "Domine a escolha precisa dos verbos que introduzem falas para enriquecer a dramaticidade dos diálogos.",
-        "xpReward": 60,
-        "coinReward": 16,
-        "requiredCorrectRatio": 0.8,
-        "questions": [
-          {
-            "id": "p5-verb-f3-q1",
-            "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Na passagem '— Fale baixo, há guardas por perto! — sussurrou o mensageiro', qual verbo introduz e caracteriza a fala?",
-            "choices": [
-              { "id": "a", "label": "sussurrou" },
-              { "id": "b", "label": "Fale" },
-              { "id": "c", "label": "há" },
-              { "id": "d", "label": "perto" }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "'Sussurrou' é um verbo de elocução (dicendi) que qualifica a maneira silenciosa e cautelosa como o mensageiro pronunciou sua fala.",
-            "dicaCearense": "O verbo de elocução é o que conta COMO a personagem abriu a boca pra falar: foi cochichando, 'sussurrou'!"
-          },
-          {
-            "id": "p5-verb-f3-q2",
-            "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Em vez de usar repetidamente o verbo 'disse', qual verbo de elocução confere ideia de discordância firme e imediata?",
-            "choices": [
-              { "id": "a", "label": "retrucou" },
-              { "id": "b", "label": "concordou" },
-              { "id": "c", "label": "indagou" },
-              { "id": "d", "label": "murmurou" }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "'Retrucar' significa responder prontamente rebatendo ou contestando um argumento anterior. 'Indagar' é perguntar; 'murmurar' é falar baixinho.",
-            "dicaCearense": "Bateu e rebateu com resposta afiada? A personagem 'retrucou' sem pestanejar!"
-          },
-          {
-            "id": "p5-verb-f3-q3",
-            "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Leia o contexto dramático: 'O detetive apontou as provas cabais sobre a mesa. Encurralado, o suspeito finalmente ___: — Fui eu quem pegou a relíquia.' Qual verbo melhor expressa essa confissão?",
-            "choices": [
-              { "id": "a", "label": "admitiu" },
-              { "id": "b", "label": "perguntou" },
-              { "id": "c", "label": "ordenou" },
-              { "id": "d", "label": "festejou" }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "Diante do reconhecimento de culpa sob pressão de provas, o verbo de elocução preciso é 'admitiu' (confessou, reconheceu a verdade).",
-            "dicaCearense": "Sem saída e confessando a travessura? O suspeito 'admitiu' tudo na lata!"
-          },
-          {
-            "id": "p5-verb-f3-q4",
-            "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais dos verbos a seguir podem funcionar tipicamente como verbos de elocução em um diálogo literário?",
-            "choices": [
-              { "id": "a", "label": "ponderou" },
-              { "id": "b", "label": "exclamou" },
-              { "id": "c", "label": "trovejou (em sentido figurado: '— Chega! — trovejou o rei')" },
-              { "id": "d", "label": "caminhou (indicando apenas deslocamento físico neutro)" }
-            ],
-            "correctChoiceIds": ["a", "b", "c"],
-            "explanation": "'Ponderou', 'exclamou' e até 'trovejou' (em linguagem conotativa de voz estrondosa) introduzem falas. 'Caminhou' denota movimento de locomoção, não de elocução.",
-            "dicaCearense": "Até 'trovejou' serve como verbo de fala quando o cabra tá bravo gritando! Mas caminhar é só perna se mexendo."
-          },
-          {
-            "id": "p5-verb-f3-q5",
-            "type": "text",
-            "prompt": "[Nível 5 · Domínio] Complete a frase com o verbo de elocução sinônimo de 'perguntou' que inicia pela letra I: 'Curioso com o mapa, o menino ___ ao capitão onde estava o tesouro.'",
-            "placeholder": "Digite o verbo no passado",
-            "acceptedAnswers": ["indagou", "interrogou", "indagou.", "interrogou.", "Indagou"],
-            "explanation": "O verbo 'indagar' (ou 'interrogar') significa fazer uma pergunta, investigar por meio de questionamento.",
-            "dicaCearense": "Começa com 'in-' e quer dizer perguntar com curiosidade: ele 'indagou'!"
+            "explanation": "Escrevi é a forma do pretérito perfeito para eu.",
+            "dicaCearense": "Eu escrevi.",
+            "id": "p5-verb-f1-q5"
           }
         ]
       }
@@ -1116,8 +1106,15 @@
       "subtitle": "Identificar quem realiza/sofre e o que se declara",
       "chapter": "Módulo 05 · Sintaxe e pontuação",
       "icon": "npc",
-      "position": { "x": 0, "y": 0 },
-      "unlock": { "requires": ["p5-verb-f3"] },
+      "position": {
+        "x": 1,
+        "y": 2
+      },
+      "unlock": {
+        "requires": [
+          "p5-verb-f1"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -1125,7 +1122,10 @@
           "Separar sujeito de predicado é a chave mestra pra pontuar qualquer texto como um escritor profissional."
         ]
       },
-      "reward": { "itemId": "p5-selo-frase", "label": "Selo de Maestria em Sintaxe" },
+      "reward": {
+        "itemId": "p5-selo-frase",
+        "label": "Selo de Maestria em Sintaxe"
+      },
       "lesson": {
         "id": "lesson-p5-sint-f1",
         "title": "Os dois termos essenciais da oração",
@@ -1135,253 +1135,123 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-sint-f1-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Na oração 'Os antigos moradores da vila preservaram as fontes de água', qual é o sujeito completo?",
+            "prompt": "[Nível 1 · Reconhecimento] Na oração “Os moradores da vila plantaram árvores”, qual é o sujeito?",
             "choices": [
-              { "id": "a", "label": "Os antigos moradores da vila" },
-              { "id": "b", "label": "moradores" },
-              { "id": "c", "label": "preservaram as fontes de água" },
-              { "id": "d", "label": "as fontes de água" }
+              {
+                "id": "a",
+                "label": "Os moradores da vila"
+              },
+              {
+                "id": "b",
+                "label": "plantaram árvores"
+              },
+              {
+                "id": "c",
+                "label": "árvores"
+              },
+              {
+                "id": "d",
+                "label": "da vila"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "O sujeito completo engloba o núcleo e todos os seus modificadores: 'Os antigos moradores da vila'. A palavra 'moradores' é apenas o núcleo.",
-            "dicaCearense": "Pergunta pro verbo: 'Quem é que preservou as fontes?' A resposta inteirinha é o sujeito completo!"
+            "explanation": "O sujeito é “Os moradores da vila”, quem praticou a ação.",
+            "dicaCearense": "Pergunte ao verbo: quem plantou?",
+            "id": "p5-sint-f1-q1"
           },
           {
-            "id": "p5-sint-f1-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Em 'Desceram velozes pela montanha os ciclistas corajosos', por que 'os ciclistas corajosos' continua sendo o sujeito, mesmo estando no final da frase?",
+            "prompt": "[Nível 2 · Compreensão] Na frase “Chegaram cedo os visitantes”, por que “os visitantes” é sujeito?",
             "choices": [
-              { "id": "a", "label": "Porque a ordem da oração é invertida; sintaticamente, são os ciclistas que realizam a ação de descer expressa pelo verbo." },
-              { "id": "b", "label": "Porque toda palavra no plural no final de frase atua automaticamente como sujeito." },
-              { "id": "c", "label": "Porque 'montanha' não pode ser sujeito de verbos de movimento." },
-              { "id": "d", "label": "Houve um erro sintático grave, pois em português o sujeito jamais pode vir depois do verbo." }
+              {
+                "id": "a",
+                "label": "Porque são quem realizou a ação expressa por chegaram, mesmo estando depois do verbo."
+              },
+              {
+                "id": "b",
+                "label": "Porque aparece sempre no início."
+              },
+              {
+                "id": "c",
+                "label": "Porque está no plural."
+              },
+              {
+                "id": "d",
+                "label": "Porque contém um artigo."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Em português, a ordem dos termos é flexível. Em ordem indireta (invertida), o predicado pode anteceder o sujeito: quem desceu? 'Os ciclistas corajosos'.",
-            "dicaCearense": "A frase deu uma cambalhota, mas a pergunta não falha: quem desceu? Os ciclistas! Sujeito posposto desenrolado."
+            "explanation": "A posição do sujeito pode variar; o verbo e o sentido ajudam a identificá-lo.",
+            "dicaCearense": "A ordem das palavras pode ser diferente da ordem mais comum.",
+            "id": "p5-sint-f1-q2"
           },
           {
-            "id": "p5-sint-f1-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Identifique o predicado na oração: 'Aquele jovem cientista cearense ganhou um importante prêmio internacional.'",
+            "prompt": "[Nível 3 · Aplicação] Identifique o predicado em “A jovem atleta cearense venceu a competição”.",
             "choices": [
-              { "id": "a", "label": "ganhou um importante prêmio internacional" },
-              { "id": "b", "label": "Aquele jovem cientista cearense" },
-              { "id": "c", "label": "um importante prêmio internacional" },
-              { "id": "d", "label": "cientista cearense ganhou" }
+              {
+                "id": "a",
+                "label": "venceu a competição"
+              },
+              {
+                "id": "b",
+                "label": "A jovem atleta cearense"
+              },
+              {
+                "id": "c",
+                "label": "a competição"
+              },
+              {
+                "id": "d",
+                "label": "jovem atleta"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "Predicado é tudo o que se declara a respeito do sujeito, contendo obrigatoriamente o verbo ('ganhou um importante prêmio internacional').",
-            "dicaCearense": "Tirou o sujeito da frente? Tudo o que sobrou, com o verbo dentro, é o predicado!"
+            "explanation": "Predicado é o que se declara sobre o sujeito: venceu a competição.",
+            "dicaCearense": "Localize o sujeito e identifique o que se diz sobre ele.",
+            "id": "p5-sint-f1-q3"
           },
           {
-            "id": "p5-sint-f1-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das seguintes orações possuem SUJEITO COMPOSTO (mais de um núcleo nominal)?",
+            "prompt": "[Nível 4 · Análise] Quais frases têm sujeito composto?",
             "choices": [
-              { "id": "a", "label": "O vento forte e a chuva torrencial derrubaram galhos na estrada." },
-              { "id": "b", "label": "Os atletas da equipe venceram o campeonato com garra." },
-              { "id": "c", "label": "A coragem e a determinação guiaram os desbravadores." },
-              { "id": "d", "label": "Um bando barulhento de maritacas pousou no coqueiro." }
+              {
+                "id": "a",
+                "label": "A chuva e o vento derrubaram galhos."
+              },
+              {
+                "id": "b",
+                "label": "O cachorro latiu."
+              },
+              {
+                "id": "c",
+                "label": "Pedro e Ana organizaram a feira."
+              },
+              {
+                "id": "d",
+                "label": "A multidão chegou."
+              }
             ],
-            "correctChoiceIds": ["a", "c"],
-            "explanation": "Em A os núcleos são 'vento' e 'chuva' (sujeito composto). Em C os núcleos são 'coragem' e 'determinação' (sujeito composto). Em B o sujeito é simples (núcleo: 'atletas') e em D também é simples (núcleo: 'bando').",
-            "dicaCearense": "Não confunda palavra no plural ou coletivo com sujeito composto! Sujeito composto tem que ter dois ou mais núcleos independentes."
+            "correctChoiceIds": [
+              "a",
+              "c"
+            ],
+            "explanation": "Chuva e vento; Pedro e Ana: ambos os sujeitos têm dois núcleos.",
+            "dicaCearense": "Sujeito composto possui dois ou mais núcleos.",
+            "id": "p5-sint-f1-q4"
           },
           {
-            "id": "p5-sint-f1-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Na oração 'As doces melodias da flauta acalmaram o bebê chorão', escreva apenas o NÚCLEO do sujeito (a palavra principal sem artigos ou adjetivos):",
-            "placeholder": "Digite o núcleo do sujeito",
-            "acceptedAnswers": ["melodias", "melodias.", "Melodias"],
-            "explanation": "O sujeito é 'As doces melodias da flauta'. O núcleo substantivo que carrega a ideia central é 'melodias'.",
-            "dicaCearense": "Descasca os artigos e adjetivos: a palavra mais importante que sobra no sujeito é o núcleo!"
-          }
-        ]
-      }
-    },
-    {
-      "id": "p5-sint-f2",
-      "title": "Fase 2 · Pontuação expressiva e sintática",
-      "subtitle": "Vírgula, dois-pontos, travessão e a regra sagrada",
-      "chapter": "Módulo 05 · Sintaxe e pontuação",
-      "icon": "star",
-      "position": { "x": 2, "y": 1 },
-      "unlock": { "requires": ["p5-sint-f1"] },
-      "npc": {
-        "speaker": "Professora Thaís",
-        "lines": [
-          "Vírgula não é pausa de respiração nem descanso pro pulmão: vírgula é conexão sintática!",
-          "E guarde a regra de ouro: nunca, jamais se separa o sujeito do seu verbo com vírgula!"
-        ]
-      },
-      "reward": { "itemId": "p5-selo-dialogo", "label": "Selo de Pontuação Precisa" },
-      "lesson": {
-        "id": "lesson-p5-sint-f2",
-        "title": "Funções da vírgula e estrutura do diálogo",
-        "intro": "Aprenda a pontuar vocativos, enumerações e a organizar a alternância de falas em discursos diretos.",
-        "xpReward": 55,
-        "coinReward": 14,
-        "requiredCorrectRatio": 0.8,
-        "questions": [
-          {
-            "id": "p5-sint-f2-q1",
-            "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Na oração 'Mariana, traga os cadernos de desenho imediatamente', a vírgula foi empregada para isolar um:",
-            "choices": [
-              { "id": "a", "label": "vocativo (termo usado para chamar, interpelar ou invocar o interlocutor)" },
-              { "id": "b", "label": "sujeito paciente de oração reflexiva" },
-              { "id": "c", "label": "predicado verbal deslocado" },
-              { "id": "d", "label": "ponto de exclamação disfarçado" }
+            "prompt": "[Nível 5 · Domínio] Na oração “As bonitas flores do jardim perfumaram a casa”, escreva o núcleo do sujeito.",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "flores",
+              "flores."
             ],
-            "correctChoiceId": "a",
-            "explanation": "'Mariana' é um vocativo (chamamento). O vocativo deve ser obrigatoriamente isolado por vírgula em qualquer posição da oração.",
-            "dicaCearense": "Chamou alguém pelo nome para dar um recado? Vírgula logo depois do chamado: é o famoso vocativo!"
-          },
-          {
-            "id": "p5-sint-f2-q2",
-            "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Por que a frase 'O diretor da renomada escola municipal, premiou os melhores alunos' comete um erro gramatical gravíssimo?",
-            "choices": [
-              { "id": "a", "label": "Porque separou indevidamente com vírgula o sujeito ('O diretor da renomada escola municipal') do seu respectivo verbo ('premiou')." },
-              { "id": "b", "label": "Porque faltou um travessão antes do nome da escola." },
-              { "id": "c", "label": "Porque a palavra 'premiou' deveria ter sido escrita antes do sujeito." },
-              { "id": "d", "label": "Porque antes de verbos transitivos exige-se ponto e vírgula." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "A regra sintática mais fundamental da língua portuguesa veda terminantemente o uso de vírgula simples entre o sujeito e o predicado/verbo.",
-            "dicaCearense": "Bota na cabeça: sujeito e verbo são colados! Botar vírgula entre eles é pecado mortal na redação."
-          },
-          {
-            "id": "p5-sint-f2-q3",
-            "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Qual das opções organiza adequadamente a pontuação de um diálogo em discurso direto?",
-            "choices": [
-              { "id": "a", "label": "O ancião olhou para o horizonte e avisou:\n— A tempestade chegará antes do anoitecer." },
-              { "id": "b", "label": "O ancião olhou para o horizonte e avisou,\n... A tempestade chegará antes do anoitecer." },
-              { "id": "c", "label": "O ancião olhou para o horizonte e avisou?\n— A tempestade chegará antes do anoitecer!" },
-              { "id": "d", "label": "O ancião olhou para o horizonte e avisou:\n(A tempestade chegará antes do anoitecer.)" }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "Usa-se dois-pontos ao final da oração introdutória para anunciar a fala e travessão no início da linha seguinte para marcar o início da voz da personagem.",
-            "dicaCearense": "Dois-pontos avisa: 'Lá vem a fala!' E o travessão puxa a fala na linha de baixo."
-          },
-          {
-            "id": "p5-sint-f2-q4",
-            "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Como a posição da vírgula altera drasticamente o sentido das sentenças? Analise e selecione as afirmações verdadeiras:",
-            "choices": [
-              { "id": "a", "label": "Em 'Não queremos guerra', nega-se a guerra; em 'Não, queremos guerra', afirma-se que a guerra é desejada." },
-              { "id": "b", "label": "Em 'Vamos almoçar, crianças!', faz-se um convite afetuoso às crianças (vocativo)." },
-              { "id": "c", "label": "Em 'Vamos almoçar crianças!', sem vírgula, a frase sugere absurdamente que as crianças serão o almoço." },
-              { "id": "d", "label": "A presença da vírgula em vocativos não exerce nenhum impacto no significado das frases." }
-            ],
-            "correctChoiceIds": ["a", "b", "c"],
-            "explanation": "A pontuação é produtora de sentido: sem vírgula no vocativo ('almoçar crianças'), 'crianças' vira objeto direto do verbo comer/almoçar! A afirmativa D é totalmente falsa.",
-            "dicaCearense": "Salvem as crianças com uma vírgula! 'Vamos almoçar, crianças' chama pro rango; sem vírgula vira banquete de monstro!"
-          },
-          {
-            "id": "p5-sint-f2-q5",
-            "type": "text",
-            "prompt": "[Nível 5 · Domínio] Qual sinal de pontuação deve ser colocado no final da frase para transformá-la em uma pergunta que denota surpresa e dúvida ao mesmo tempo: 'Você realmente teve coragem de dizer aquilo___'",
-            "placeholder": "Digite o sinal de pontuação",
-            "acceptedAnswers": ["?", "?!", "!?", "ponto de interrogação", "interrogação"],
-            "explanation": "A interrogação '?' (ou combinada com exclamação '?!') é necessária para formular uma oração interrogativa direta.",
-            "dicaCearense": "Fez pergunta com espanto? O ponto de interrogação '?' tem que fechar a conta."
-          }
-        ]
-      }
-    },
-    {
-      "id": "p5-sint-f3",
-      "title": "Fase 3 · Sintaxe textual e entonação expressiva",
-      "subtitle": "Reticências, parênteses e tipos de frases no texto",
-      "chapter": "Módulo 05 · Sintaxe e pontuação",
-      "icon": "chest",
-      "position": { "x": 1, "y": 2 },
-      "unlock": { "requires": ["p5-sint-f2"] },
-      "npc": {
-        "speaker": "Professora Thaís",
-        "lines": [
-          "A pontuação é a música da escrita: dá pausa, suspense, emoção e sussurro.",
-          "Vamos ver como pequenos sinais mudam o ritmo de um conto e tocam o coração do leitor."
-        ]
-      },
-      "reward": { "itemId": "p5-bau-sintaxe", "label": "Baú da Mestria Sintática" },
-      "lesson": {
-        "id": "lesson-p5-sint-f3",
-        "title": "Pontuação em textos literários e expressivos",
-        "intro": "Compreenda o impacto de reticências, parênteses e aspas na construção da atmosfera narrativa.",
-        "xpReward": 60,
-        "coinReward": 16,
-        "requiredCorrectRatio": 0.8,
-        "questions": [
-          {
-            "id": "p5-sint-f3-q1",
-            "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] No trecho 'O explorador caminhou até a beirada do abismo e olhou para baixo... Algo se mexia nas sombras', o que as RETICÊNCIAS expressam principalmente?",
-            "choices": [
-              { "id": "a", "label": "Suspense, hesitação e interrupção sugestiva do pensamento" },
-              { "id": "b", "label": "A certeza absoluta de um fato consumado" },
-              { "id": "c", "label": "Que a frase é uma pergunta de múltipla escolha" },
-              { "id": "d", "label": "Um erro de gramática do autor da história" }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "As reticências (...) criam suspensão da narrativa, gerando clima de suspense, pausa reflexiva ou hesitação psicológica.",
-            "dicaCearense": "Os três pontinhos deixam o mistério no ar... Segura a respiração que vem coisa aí!"
-          },
-          {
-            "id": "p5-sint-f3-q2",
-            "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Qual é a função dos PARÊNTESES na sentença: 'A Caatinga (único bioma exclusivamente brasileiro) abriga espécies fascinantes'?",
-            "choices": [
-              { "id": "a", "label": "Isolar uma explicação acessória ou informação complementar sem quebrar a estrutura principal." },
-              { "id": "b", "label": "Indicar que a informação contida dentro deles é mentirosa ou sem importância." },
-              { "id": "c", "label": "Substituir o ponto final no término de parágrafos longos." },
-              { "id": "d", "label": "Destacar a fala de uma personagem em discurso direto." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "Os parênteses servem para inserir notas explicativas, reflexões à parte ou esclarecimentos complementares dentro do texto.",
-            "dicaCearense": "É um comentário explicativo que você cochicha no ouvido do leitor entre duas curvinhas."
-          },
-          {
-            "id": "p5-sint-f3-q3",
-            "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Transforme a oração declarativa 'O menino encontrou a chave perdida' em uma oração IMPERATIVA que expresse uma ordem ou pedido direto:",
-            "choices": [
-              { "id": "a", "label": "Menino, encontre a chave perdida agora!" },
-              { "id": "b", "label": "Será que o menino encontrou a chave perdida?" },
-              { "id": "c", "label": "Como o menino encontrou a chave perdida!" },
-              { "id": "d", "label": "O menino talvez encontrasse a chave perdida." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "Frases imperativas transmitem ordens, conselhos, súplicas ou pedidos diretos, geralmente com o verbo no modo imperativo ('encontre!').",
-            "dicaCearense": "Imperativo manda, pede ou dá instrução firme: 'Encontre a chave agora!'"
-          },
-          {
-            "id": "p5-sint-f3-q4",
-            "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das seguintes orações trazem o uso LEGÍTIMO das aspas segundo a norma culta?",
-            "choices": [
-              { "id": "a", "label": "O garoto disse que comeria uma \"pizza\" caseira hoje à noite sem motivo algum." },
-              { "id": "b", "label": "O filósofo afirmou: \"A educação transforma as pessoas\"." },
-              { "id": "c", "label": "Ele agiu com tamanha \"gentileza\" que empurrou todos na fila (ironia)." },
-              { "id": "d", "label": "O termo \"software\" é um estrangeirismo comum na informática." }
-            ],
-            "correctChoiceIds": ["b", "c", "d"],
-            "explanation": "As aspas servem para citações textuais diretas (B), indicar ironia com sentido figurado oposto (C) e destacar termos estrangeiros/neologismos (D). Na alternativa A o uso é incorreto e redundante.",
-            "dicaCearense": "Aspas pra citação de alguém, pra ironizar com sarcasmo ou pra palavra em outra língua. Nada de aspar comida à toa como na A!"
-          },
-          {
-            "id": "p5-sint-f3-q5",
-            "type": "text",
-            "prompt": "[Nível 5 · Domínio] Complete a frase pontuando a enumeração com o sinal que separa os itens listados: 'Comprei cadernos___ lápis___ borrachas e réguas.'",
-            "placeholder": "Digite o sinal de pontuação",
-            "acceptedAnswers": [",", "vírgula", "virgula", "a vírgula"],
-            "explanation": "A vírgula é o sinal gramatical que separa termos coordenados de mesma função sintática em uma enumeração.",
-            "dicaCearense": "Vai listando as compras da feira ou do estojo? Separa item por item com vírgula!"
+            "explanation": "Flores é o núcleo do sujeito “As bonitas flores do jardim”.",
+            "dicaCearense": "Retire artigos e características: encontre o substantivo central.",
+            "id": "p5-sint-f1-q5"
           }
         ]
       }
@@ -1392,8 +1262,15 @@
       "subtitle": "Fábula, notícia, cartaz e bilhete",
       "chapter": "Módulo 06 · Gêneros e interpretação",
       "icon": "npc",
-      "position": { "x": 0, "y": 0 },
-      "unlock": { "requires": ["p5-sint-f3"] },
+      "position": {
+        "x": 2,
+        "y": 2
+      },
+      "unlock": {
+        "requires": [
+          "p5-sint-f1"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -1401,7 +1278,10 @@
           "Cada gênero tem um formato próprio e uma plateia certa para a qual ele fala."
         ]
       },
-      "reward": { "itemId": "p5-selo-generos", "label": "Selo de Identificação de Gêneros" },
+      "reward": {
+        "itemId": "p5-selo-generos",
+        "label": "Selo de Identificação de Gêneros"
+      },
       "lesson": {
         "id": "lesson-p5-gen-f1",
         "title": "A estrutura e a finalidade dos gêneros",
@@ -1411,69 +1291,124 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-gen-f1-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Um texto narrativo curto cujos personagens são animais com comportamentos humanos (personificação) e que termina com um ensinamento ético explícito classifica-se como:",
+            "prompt": "[Nível 1 · Reconhecimento] Texto curto em que animais podem agir como pessoas e a narrativa costuma ensinar uma lição é…",
             "choices": [
-              { "id": "a", "label": "fábula" },
-              { "id": "b", "label": "notícia de jornal" },
-              { "id": "c", "label": "verbete de dicionário" },
-              { "id": "d", "label": "ata de reunião" }
+              {
+                "id": "a",
+                "label": "fábula"
+              },
+              {
+                "id": "b",
+                "label": "notícia"
+              },
+              {
+                "id": "c",
+                "label": "receita"
+              },
+              {
+                "id": "d",
+                "label": "convite"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "A fábula caracteriza-se essencialmente pelo protagonismo de animais personificados (alegoria) e pela presença de uma moral da história final.",
-            "dicaCearense": "Bichos falando e ensinamento no finalzinho? É fábula com certeza, igualzinha à da tartaruga e da lebre!"
+            "explanation": "Fábulas apresentam narrativas ficcionais, frequentemente com animais personificados e uma moral.",
+            "dicaCearense": "Bichos que agem como gente e uma lição são pistas de fábula.",
+            "id": "p5-gen-f1-q1"
           },
           {
-            "id": "p5-gen-f1-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Em uma NOTÍCIA jornalística, o primeiro parágrafo (chamado de lide ou lead) tem como objetivo principal:",
+            "prompt": "[Nível 2 · Compreensão] Qual é a função principal do primeiro parágrafo de uma notícia (lide)?",
             "choices": [
-              { "id": "a", "label": "Apresentar rapidamente o resumo dos fatos respondendo: o que aconteceu, com quem, quando, onde e por quê." },
-              { "id": "b", "label": "Rimar os versos para deixar o texto poético e sonoro." },
-              { "id": "c", "label": "Contar uma piada para descontrair o público leitor." },
-              { "id": "d", "label": "Ensinar uma receita culinária passo a passo." }
+              {
+                "id": "a",
+                "label": "Apresentar de forma resumida as informações mais importantes do acontecimento."
+              },
+              {
+                "id": "b",
+                "label": "Dar uma moral para uma história."
+              },
+              {
+                "id": "c",
+                "label": "Listar ingredientes de uma receita."
+              },
+              {
+                "id": "d",
+                "label": "Descrever personagens fictícios."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "O lide jornalístico traz as informações nucleares do acontecimento (quem, o quê, onde, quando, como, por quê) logo na abertura da notícia.",
-            "dicaCearense": "O lide é direto ao ponto: entrega logo quem fez o que, onde e quando aconteceu o babado!"
+            "explanation": "O lide costuma sintetizar informações centrais: o que, quem, quando, onde e outros detalhes relevantes.",
+            "dicaCearense": "Uma notícia procura apresentar logo os fatos principais.",
+            "id": "p5-gen-f1-q2"
           },
           {
-            "id": "p5-gen-f1-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Observe o texto: 'Mãe, fui à biblioteca com o Lucas devolver o livro de ciências. Volto antes das cinco. Beijos, Clara.' Qual é o gênero e seu propósito comunicativo?",
+            "prompt": "[Nível 3 · Aplicação] “Pai, fui à biblioteca devolver o livro. Volto às 16h. — Luísa”. Esse texto é…",
             "choices": [
-              { "id": "a", "label": "Bilhete — mensagem curta do cotidiano para dar um aviso prático a alguém próximo." },
-              { "id": "b", "label": "Reportagem — investigação profunda sobre a rotina das bibliotecas públicas." },
-              { "id": "c", "label": "Conto de fadas — narrativa fantástica com princesas e seres mágicos." },
-              { "id": "d", "label": "Cardápio — descrição dos pratos disponíveis para o jantar." }
+              {
+                "id": "a",
+                "label": "bilhete, usado para transmitir uma mensagem breve"
+              },
+              {
+                "id": "b",
+                "label": "notícia, que relata fatos para o público"
+              },
+              {
+                "id": "c",
+                "label": "receita, que orienta o preparo de alimentos"
+              },
+              {
+                "id": "d",
+                "label": "fábula, que apresenta uma moral"
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "O bilhete é um gênero textual informal de circulação cotidiana, com mensagem sucinta, remetente e destinatário.",
-            "dicaCearense": "Mensagem rápida de geladeira ou de mesa pra avisar onde foi? É bilhete purinho!"
+            "explanation": "O bilhete é uma mensagem breve de uso cotidiano.",
+            "dicaCearense": "Mensagem curta para alguém, com recado prático, é bilhete.",
+            "id": "p5-gen-f1-q3"
           },
           {
-            "id": "p5-gen-f1-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Quais das seguintes características são EXCLUSIVAS de textos informativos/jornalísticos (como notícias e reportagens) e NÃO pertencem às fábulas?",
+            "prompt": "[Nível 4 · Análise] Quais elementos são comuns a notícias jornalísticas?",
             "choices": [
-              { "id": "a", "label": "Busca pela objetividade e compromisso com fatos reais comprováveis." },
-              { "id": "b", "label": "Presença de data precisa, local dos acontecimentos e identificação de fontes." },
-              { "id": "c", "label": "Presença de animais mágicos que ensinam virtudes morais." },
-              { "id": "d", "label": "Linguagem em conformidade com o padrão formal da imprensa." }
+              {
+                "id": "a",
+                "label": "Relato de acontecimentos reais, com informações verificáveis."
+              },
+              {
+                "id": "b",
+                "label": "Uso de título que resume ou destaca o assunto."
+              },
+              {
+                "id": "c",
+                "label": "Moral explícita obrigatória ao final."
+              },
+              {
+                "id": "d",
+                "label": "Informações sobre quando e onde ocorreu o fato, quando relevantes."
+              }
             ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "Animais personificados mágicos pertencem ao universo ficcional da fábula. As alternativas A, B e D definem o gênero jornalístico informativo.",
-            "dicaCearense": "Notícia trabalha com a verdade nua e crua dos fatos; fábula cria bichos falantes pra passar lição de vida."
+            "correctChoiceIds": [
+              "a",
+              "b",
+              "d"
+            ],
+            "explanation": "A, B e D são características comuns da notícia; moral explícita é característica frequentemente associada à fábula.",
+            "dicaCearense": "Pense no propósito informativo da notícia.",
+            "id": "p5-gen-f1-q4"
           },
           {
-            "id": "p5-gen-f1-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Qual é o nome do título principal em letras destacadas que abre uma notícia de jornal com o objetivo de chamar a atenção do leitor?",
-            "placeholder": "Digite o nome técnico",
-            "acceptedAnswers": ["manchete", "a manchete", "manchete.", "Manchete"],
-            "explanation": "O título principal e chamativo de uma notícia jornalística recebe o nome técnico de manchete.",
-            "dicaCearense": "Aquelas letras grandonas na capa do jornal que dão a notícia principal chamam-se 'manchete'!"
+            "prompt": "[Nível 5 · Domínio] Como se chama o título principal que destaca uma notícia?",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "manchete",
+              "a manchete"
+            ],
+            "explanation": "Manchete é o título de destaque de uma notícia.",
+            "dicaCearense": "O título principal é a manchete.",
+            "id": "p5-gen-f1-q5"
           }
         ]
       }
@@ -1484,8 +1419,15 @@
       "subtitle": "Ler nas entrelinhas e reconhecer sentidos implícitos",
       "chapter": "Módulo 06 · Gêneros e interpretação",
       "icon": "star",
-      "position": { "x": 2, "y": 1 },
-      "unlock": { "requires": ["p5-gen-f1"] },
+      "position": {
+        "x": 0,
+        "y": 3
+      },
+      "unlock": {
+        "requires": [
+          "p5-gen-f1"
+        ]
+      },
       "npc": {
         "speaker": "Professora Thaís",
         "lines": [
@@ -1493,7 +1435,10 @@
           "Vamos investigar pistas no texto para descobrir as verdadeiras intenções dos personagens."
         ]
       },
-      "reward": { "itemId": "p5-selo-interpretacao", "label": "Selo de Leitura Crítica" },
+      "reward": {
+        "itemId": "p5-selo-interpretacao",
+        "label": "Selo de Leitura Crítica"
+      },
       "lesson": {
         "id": "lesson-p5-gen-f2",
         "title": "Inferência de sentido e leitura analítica",
@@ -1503,161 +1448,129 @@
         "requiredCorrectRatio": 0.8,
         "questions": [
           {
-            "id": "p5-gen-f2-q1",
             "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Leia o trecho da fábula: 'A raposa olhou para os cachos no alto da parreira, pulou várias vezes sem alcançá-los e, dando de ombros, afastou-se murmurando: — Estão verdes mesmo, não me servem.' O que a raposa realmente sentiu ao se afastar?",
+            "prompt": "[Nível 1 · Reconhecimento] Leia: “A raposa tentou alcançar as uvas, não conseguiu e disse: — Estão verdes!”. O que ela fez para justificar não ter alcançado as uvas?",
             "choices": [
-              { "id": "a", "label": "Frustração e orgulho ferido por não conseguir pegar as uvas que tanto desejava." },
-              { "id": "b", "label": "Alegria incontida por ter descoberto frutas estragadas." },
-              { "id": "c", "label": "Sono profundo e vontade de hibernar debaixo da parreira." },
-              { "id": "d", "label": "Medo de que as uvas caíssem sobre sua cabeça." }
+              {
+                "id": "a",
+                "label": "Disse que as uvas estavam verdes, fingindo não desejá-las."
+              },
+              {
+                "id": "b",
+                "label": "Admitiu que não gostava de frutas."
+              },
+              {
+                "id": "c",
+                "label": "Pediu ajuda ao agricultor."
+              },
+              {
+                "id": "d",
+                "label": "Esperou as uvas caírem."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "A raposa finge desdém ('estão verdes') para disfarçar sua incapacidade e frustração diante do fracasso em apanhar as uvas.",
-            "dicaCearense": "Ela só disse que a uva tava azeda porque não deu conta de alcançar! Puro orgulho ferido."
+            "explanation": "A raposa desvaloriza as uvas para disfarçar a frustração.",
+            "dicaCearense": "O que ela diz depois de falhar revela sua tentativa de justificar.",
+            "id": "p5-gen-f2-q1"
           },
           {
-            "id": "p5-gen-f2-q2",
             "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Em 'O leão caiu na armadilha dos caçadores e urrou de desespero até que o pequeno rato roeu as cordas e o libertou', qual é a moral implícita da relação entre os animais?",
+            "prompt": "[Nível 2 · Compreensão] Na história em que o ratinho roeu as cordas e libertou o leão, qual ensinamento é mais adequado?",
             "choices": [
-              { "id": "a", "label": "Nenhum ato de gentileza é em vão, e ninguém é tão fraco ou pequeno que nunca possa ajudar um grande." },
-              { "id": "b", "label": "Animais carnívoros devem sempre evitar amizades com roedores." },
-              { "id": "c", "label": "A força física bruta é a única virtude que garante a sobrevivência na floresta." },
-              { "id": "d", "label": "Os leões deveriam caçar apenas ratos velozes." }
+              {
+                "id": "a",
+                "label": "Uma pessoa pequena também pode ajudar alguém que parece mais poderoso."
+              },
+              {
+                "id": "b",
+                "label": "Somente os fortes podem resolver problemas."
+              },
+              {
+                "id": "c",
+                "label": "É melhor nunca ajudar os outros."
+              },
+              {
+                "id": "d",
+                "label": "Os animais não devem fazer amizade."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "A fábula 'O Leão e o Ratinho' ensina a reciprocidade e demonstra que o tamanho ou poder aparente não determinam a capacidade de prestar auxílio.",
-            "dicaCearense": "Nunca subestime quem é miúdo! O ratinho pequenininho salvou o rei da floresta com a força do dente."
+            "explanation": "A história mostra que a ajuda pode vir de quem menos esperamos e que gentileza pode ser retribuída.",
+            "dicaCearense": "O ratinho conseguiu ajudar apesar de seu tamanho.",
+            "id": "p5-gen-f2-q2"
           },
           {
-            "id": "p5-gen-f2-q3",
             "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] No trecho narrativo: 'Ao receber o boletim, os olhos de Pedro faiscaram e um sorriso de orelha a orelha iluminou seu rosto enquanto corria para casa', o que se pode inferir sobre as notas do menino?",
+            "prompt": "[Nível 3 · Aplicação] “Pedro leu o resultado da prova, pulou de alegria e correu para contar à mãe.” O que é possível inferir?",
             "choices": [
-              { "id": "a", "label": "Pedro obteve excelentes notas e estava eufórico para contar à família." },
-              { "id": "b", "label": "Pedro foi reprovado e estava assustado com a reação dos pais." },
-              { "id": "c", "label": "O menino perdeu o documento no caminho da escola." },
-              { "id": "d", "label": "As notas foram medianas e não provocaram nenhum sentimento nele." }
+              {
+                "id": "a",
+                "label": "Pedro ficou feliz com o resultado."
+              },
+              {
+                "id": "b",
+                "label": "Pedro ficou triste e decepcionado."
+              },
+              {
+                "id": "c",
+                "label": "Pedro não leu o resultado."
+              },
+              {
+                "id": "d",
+                "label": "Pedro perdeu a prova."
+              }
             ],
             "correctChoiceId": "a",
-            "explanation": "As pistas contextuais ('olhos faiscaram', 'sorriso de orelha a orelha', 'corria para casa') indicam entusiasmo, alegria e orgulho decorrentes de ótimo desempenho.",
-            "dicaCearense": "Sorriso de orelha a orelha não engana ninguém: o menino tirou só nota boa e foi voando comemorar!"
+            "explanation": "Pular de alegria e correr para contar indicam felicidade.",
+            "dicaCearense": "Use as ações descritas como pistas, sem inventar informações.",
+            "id": "p5-gen-f2-q3"
           },
           {
-            "id": "p5-gen-f2-q4",
             "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Leia a tirinha descrita: No primeiro quadro, um menino olha para a chuva caindo torrencialmente. No segundo quadro, olha para a bola de futebol murcha no canto. No terceiro quadro, suspira fundo e abre um livro de aventuras. Quais deduções são coerentes?",
+            "prompt": "[Nível 4 · Análise] Na sequência: o menino olha a chuva pela janela, observa a bola e pega um livro. Quais inferências são apoiadas pela sequência?",
             "choices": [
-              { "id": "a", "label": "O menino teve seus planos iniciais de jogar futebol frustrados pelo mau tempo." },
-              { "id": "b", "label": "A leitura do livro foi uma alternativa encontrada por ele para se divertir dentro de casa." },
-              { "id": "c", "label": "O garoto odeia futebol e comemorou a chuva desde o primeiro instante." },
-              { "id": "d", "label": "A linguagem não verbal (olhar para a bola, suspirar) expressa resignação diante do imprevisto." }
+              {
+                "id": "a",
+                "label": "Talvez pretendesse brincar ao ar livre, mas a chuva impediu."
+              },
+              {
+                "id": "b",
+                "label": "Escolheu ler para se distrair dentro de casa."
+              },
+              {
+                "id": "c",
+                "label": "A sequência prova que ele detesta livros."
+              },
+              {
+                "id": "d",
+                "label": "A chuva parece ter alterado seus planos."
+              }
             ],
-            "correctChoiceIds": ["a", "b", "d"],
-            "explanation": "A afirmativa C é incorreta porque o suspiro e o olhar para a bola murcha denotam desapontamento com o cancelamento da partida. As afirmativas A, B e D interpretam com perfeição a narrativa visual.",
-            "dicaCearense": "Choveu e melou o futebol? Ele respirou fundo e foi ler pra viajar na imaginação. Interpretação visual afiada!"
+            "correctChoiceIds": [
+              "a",
+              "b",
+              "d"
+            ],
+            "explanation": "A, B e D são inferências plausíveis apoiadas pelas ações; C não é sustentada pelo trecho.",
+            "dicaCearense": "Inferência deve se apoiar em pistas do texto, não em suposições sem evidência.",
+            "id": "p5-gen-f2-q4"
           },
           {
-            "id": "p5-gen-f2-q5",
             "type": "text",
-            "prompt": "[Nível 5 · Domínio] Na frase 'Aquele jogador veterano é uma verdadeira muralha na defesa', a expressão 'uma muralha' foi empregada em sentido figurado (conotativo) para transmitir a ideia de que o jogador é muito:",
-            "placeholder": "Digite uma característica (ex.: forte, seguro, firme)",
-            "acceptedAnswers": ["forte", "firme", "seguro", "impenetrável", "resistente", "sólido", "bloqueador"],
-            "explanation": "A metáfora 'ser uma muralha' transfere as qualidades de uma parede fortificada (solidez, firmeza, segurança) para a capacidade defensiva do jogador.",
-            "dicaCearense": "Chamar o zagueiro de muralha significa que ninguém passa por ele: o cabra é forte e seguro demais!"
-          }
-        ]
-      }
-    },
-    {
-      "id": "p5-gen-f3",
-      "title": "Fase 3 · Notícia, cidadania e senso crítico",
-      "subtitle": "Distinguir fato de opinião em textos informativos",
-      "chapter": "Módulo 06 · Gêneros e interpretação",
-      "icon": "chest",
-      "position": { "x": 1, "y": 2 },
-      "unlock": { "requires": ["p5-gen-f2"] },
-      "npc": {
-        "speaker": "Professora Thaís",
-        "lines": [
-          "Chegamos ao topo da montanha! Agora você é um leitor maduro e cidadão consciente.",
-          "Saber separar o fato acontecido da opinião de quem conta é o maior superpoder contra as fake news!"
-        ]
-      },
-      "reward": { "itemId": "p5-bau-generos", "label": "Baú de Ouro do Leitor Crítico" },
-      "lesson": {
-        "id": "lesson-p5-gen-f3",
-        "title": "Fato contra opinião e análise de mídia",
-        "intro": "Avalie reportagens reais adaptadas, identifique marcas de julgamento pessoal e consolide sua autonomia interpretativa.",
-        "xpReward": 60,
-        "coinReward": 16,
-        "requiredCorrectRatio": 0.8,
-        "questions": [
-          {
-            "id": "p5-gen-f3-q1",
-            "type": "single-choice",
-            "prompt": "[Nível 1 · Reconhecimento] Leia as frases extraídas de uma matéria sobre feira de ciências. Qual delas expressa um FATO (dado objetivo comprovável) e não uma opinião pessoal?",
-            "choices": [
-              { "id": "a", "label": "A feira recebeu mais de mil visitantes durante os três dias de exposição." },
-              { "id": "b", "label": "Os projetos deste ano foram incrivelmente mais bonitos do que os do ano passado." },
-              { "id": "c", "label": "O estande de robótica era o mais chato de toda a escola." },
-              { "id": "d", "label": "A palestra de abertura foi muito longa e cansativa para as crianças." }
+            "prompt": "[Nível 5 · Domínio] Em “O goleiro foi uma muralha”, a expressão “uma muralha” indica que ele foi muito ___ na defesa.",
+            "placeholder": "Digite sua resposta",
+            "acceptedAnswers": [
+              "forte",
+              "seguro",
+              "resistente",
+              "firme",
+              "bom",
+              "excelente",
+              "se garantiu"
             ],
-            "correctChoiceId": "a",
-            "explanation": "O número de visitantes (mil pessoas) é um fato mensurável e estatisticamente comprovável. As outras alternativas expressam julgamentos subjetivos de valor ('mais bonitos', 'mais chato', 'cansativa').",
-            "dicaCearense": "Fato não depende de gosto: mil pessoas passaram pela roleta e ponto final! O resto é opinião de quem achou bonito ou chato."
-          },
-          {
-            "id": "p5-gen-f3-q2",
-            "type": "single-choice",
-            "prompt": "[Nível 2 · Compreensão] Por que as notícias sérias costumam incluir DEPOIMENTOS entre aspas de especialistas e testemunhas?",
-            "choices": [
-              { "id": "a", "label": "Para conferir credibilidade, veracidade e diferentes pontos de vista à apuração jornalística." },
-              { "id": "b", "label": "Porque o jornalista não sabe escrever o texto sozinho e precisa de ajuda." },
-              { "id": "c", "label": "Para deixar a página do jornal mais cheia e gastar tinta." },
-              { "id": "d", "label": "Apenas para fazer propaganda pessoal das testemunhas entrevistadas." }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "A citação de fontes qualificadas e de testemunhas oculares enriquece a reportagem, traz transparência e comprova que os acontecimentos foram rigorosamente investigados.",
-            "dicaCearense": "Ouvir quem entende do assunto dá peso e verdade à notícia. É a garantia de que o repórter não tirou a história da cachola!"
-          },
-          {
-            "id": "p5-gen-f3-q3",
-            "type": "single-choice",
-            "prompt": "[Nível 3 · Aplicação] Leia o trecho: 'A prefeitura inaugurou ontem o novo parque ecológico municipal. O espaço, que na minha visão é o mais agradável da cidade, conta com duas pistas de caminhada e um lago artificial.' Qual trecho expressa exclusivamente a OPINIÃO do repórter?",
-            "choices": [
-              { "id": "a", "label": "'que na minha visão é o mais agradável da cidade'" },
-              { "id": "b", "label": "'A prefeitura inaugurou ontem o novo parque ecológico municipal'" },
-              { "id": "c", "label": "'conta com duas pistas de caminhada'" },
-              { "id": "d", "label": "'e um lago artificial'" }
-            ],
-            "correctChoiceId": "a",
-            "explanation": "A expressão 'na minha visão é o mais agradável' marca um juízo subjetivo particular do autor. A inauguração, as pistas e o lago são fatos objetivos descritivos.",
-            "dicaCearense": "Olha a pista descarada: 'na minha visão'! Quando o autor fala o que acha, é opinião carimbada."
-          },
-          {
-            "id": "p5-gen-f3-q4",
-            "type": "multiple-choice",
-            "prompt": "[Nível 4 · Análise] Observe as duas manchetes sobre a mesma partida de futebol:\nManchete 1: 'Com gol nos acréscimos, Ceará vence clássico por 1 a 0.'\nManchete 2: 'Em jogo marcado por violência e péssima arbitragem, time alvinegro escapa com vitória sofrida.'\nQuais análises comparativas são corretas?",
-            "choices": [
-              { "id": "a", "label": "A Manchete 1 foca no fato central de modo objetivo e neutro." },
-              { "id": "b", "label": "A Manchete 2 carrega adjetivações avaliativas de opinião ('violência', 'péssima arbitragem', 'vitória sofrida')." },
-              { "id": "c", "label": "Ambas as manchetes tratam do mesmo fato esportivo real, mas sob enquadramentos jornalísticos muito diferentes." },
-              { "id": "d", "label": "A Manchete 1 é uma fábula moral e a Manchete 2 é um anúncio publicitário comercial." }
-            ],
-            "correctChoiceIds": ["a", "b", "c"],
-            "explanation": "A alternativa D é absurda (ambas são manchetes jornalísticas). A, B e C mostram como a escolha vocabular do jornalista transmite neutralidade ou juízo de valor explícito.",
-            "dicaCearense": "Veja como as palavras mudam a sensação: na primeira foi só o placar; na segunda o jornalista desceu a lenha no juiz!"
-          },
-          {
-            "id": "p5-gen-f3-q5",
-            "type": "text",
-            "prompt": "[Nível 5 · Domínio] Escreva o termo que designa um julgamento pessoal, ponto de vista ou interpretação individual sobre um fato (dica: começa com a letra O):",
-            "placeholder": "Digite a palavra",
-            "acceptedAnswers": ["opinião", "opiniao", "opinião.", "opiniao.", "Opinião"],
-            "explanation": "A 'opinião' é a manifestação de um ponto de vista pessoal, sentimento ou interpretação individual que não pode ser tratada como verdade absoluta universal.",
-            "dicaCearense": "Cada um tem a sua e expressa o que pensa e sente: é a famosa 'opinião'!"
+            "explanation": "A expressão é figurada: destaca a firmeza e a eficiência do goleiro na defesa.",
+            "dicaCearense": "Uma muralha impede passagem; a expressão sugere defesa difícil de superar.",
+            "id": "p5-gen-f2-q5"
           }
         ]
       }

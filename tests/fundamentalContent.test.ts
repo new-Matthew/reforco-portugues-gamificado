@@ -33,7 +33,7 @@ describe("conteúdo do Ensino Fundamental I", () => {
     const quinto = requireCourse(result.catalog.courses, "portugues-5ano");
 
     expect(quarto.nodes).toHaveLength(5);
-    expect(quinto.nodes).toHaveLength(18);
+    expect(quinto.nodes).toHaveLength(10);
 
     for (const course of [quarto, quinto]) {
       expect(course.nodes[0]?.unlock.requires ?? []).toEqual([]);
@@ -59,13 +59,25 @@ describe("conteúdo do Ensino Fundamental I", () => {
       chapters.set(chapter, [...(chapters.get(chapter) ?? []), node]);
     }
 
+    expect([...chapters.keys()]).toEqual([
+      "Módulo 01 · Ortografia em contexto",
+      "Módulo 02 · Acentuação e tonicidade",
+      "Módulo 03 · Morfologia e concordância",
+      "Módulo 04 · Verbos e tempos",
+      "Módulo 05 · Sintaxe e pontuação",
+      "Módulo 06 · Gêneros e interpretação",
+    ]);
+    expect(
+      [...chapters.values()].map((nodes) => nodes.length),
+    ).toEqual([2, 2, 2, 1, 1, 2]);
+
     for (const [chapter, nodes] of chapters) {
-      expect(nodes, chapter).toHaveLength(3);
-      expect(nodes[0]?.title).toContain("Fase 1");
-      expect(nodes[1]?.title).toContain("Fase 2");
-      expect(nodes[2]?.title).toContain("Fase 3");
-      expect(nodes[1]?.unlock.requires).toEqual([nodes[0]?.id]);
-      expect(nodes[2]?.unlock.requires).toEqual([nodes[1]?.id]);
+      nodes.forEach((node, index) => {
+        expect(node.title, chapter).toContain(`Fase ${index + 1}`);
+        if (index > 0) {
+          expect(node.unlock.requires).toEqual([nodes[index - 1]?.id]);
+        }
+      });
     }
   });
 
@@ -80,7 +92,7 @@ describe("conteúdo do Ensino Fundamental I", () => {
       5, 4, 5, 4, 4,
     ]);
     expect(quinto.nodes.map((node) => node.lesson.questions.length)).toEqual(
-      Array.from({ length: 18 }, () => 5),
+      Array.from({ length: 10 }, () => 5),
     );
 
     const questionIds = new Set<string>();

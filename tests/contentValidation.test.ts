@@ -24,7 +24,7 @@ describe("validateContentPacks", () => {
       "Língua Portuguesa · 5º Ano",
     ]);
     expect(result.catalog.courses[0]?.nodes).toHaveLength(5);
-    expect(result.catalog.courses[1]?.nodes).toHaveLength(18);
+    expect(result.catalog.courses[1]?.nodes).toHaveLength(10);
   });
 
   it("aceita dica cearense opcional e rejeita dica vazia", () => {
